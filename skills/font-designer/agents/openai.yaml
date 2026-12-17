@@ -1,0 +1,4 @@
+interface:
+  display_name: "Font Designer"
+  short_description: "Compare local and web fonts and apply reversible settings"
+  default_prompt: "Use $font-designer to match fonts to my icons and preview them before applying any changes."

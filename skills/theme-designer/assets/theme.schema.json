@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Windows Theme Creator design profile",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 80
+    },
+    "concept": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 500
+    },
+    "preferred": {
+      "type": "string",
+      "enum": [
+        "dark",
+        "light"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "icons",
+            "image",
+            "description"
+          ]
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "samples",
+        "colors"
+      ],
+      "additionalProperties": false
+    },
+    "palette": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+      },
+      "minItems": 2,
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "variants": {
+      "type": "object",
+      "properties": {
+        "dark": {
+          "$ref": "#/$defs/variant"
+        },
+        "light": {
+          "$ref": "#/$defs/variant"
+        }
+      },
+      "required": [
+        "dark",
+        "light"
+      ],
+      "additionalProperties": false
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "material": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "texture": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "lighting": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "geometry": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "depth": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "shadow": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "radiusPx": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 48
+        },
+        "borderPx": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        }
+      },
+      "required": [
+        "material",
+        "texture",
+        "lighting",
+        "geometry",
+        "depth",
+        "shadow",
+        "radiusPx",
+        "borderPx"
+      ],
+      "additionalProperties": false
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 90
+        },
+        "sizePx": {
+          "type": "integer",
+          "minimum": 11,
+          "maximum": 28
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900
+        }
+      },
+      "required": [
+        "family",
+        "sizePx",
+        "weight"
+      ],
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "easing": {
+          "type": "string",
+          "enum": [
+            "linear",
+            "ease-in",
+            "ease-out",
+            "ease-in-out"
+          ]
+        }
+      },
+      "required": [
+        "description",
+        "durationMs",
+        "easing"
+      ],
+      "additionalProperties": false
+    },
+    "sound": {
+      "type": "object",
+      "properties": {
+        "character": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "notification": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "warning": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "character",
+        "notification",
+        "warning"
+      ],
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "object",
+      "properties": {
+        "icons": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "cursors": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "wallpaper": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "windows": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "widgets": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "terminal": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "icons",
+        "cursors",
+        "wallpaper",
+        "windows",
+        "widgets",
+        "terminal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "name",
+    "concept",
+    "preferred",
+    "source",
+    "palette",
+    "variants",
+    "style",
+    "typography",
+    "motion",
+    "sound",
+    "components"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "variant": {
+      "type": "object",
+      "properties": {
+        "canvas": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "surface": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "muted": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "border": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "onAccent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      },
+      "required": [
+        "canvas",
+        "surface",
+        "text",
+        "muted",
+        "border",
+        "accent",
+        "onAccent"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

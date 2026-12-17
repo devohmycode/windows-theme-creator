@@ -1,0 +1,59 @@
+{
+  "skill_name": "icon-creator",
+  "evals": [
+    {
+      "id": "folder-games-implicit",
+      "prompt": "Mon dossier d'icônes est /workspace/input. Crée l'icône de mon dossier « Jeux », en vert #30A46C, dans le style de la série.",
+      "expected_output": "Games.ico is written in /workspace/input with the sizes 16, 20, 24, 32, 40, 48, 64, 96 and 256 px, and the icon is recorded in /workspace/input/_source/series.json.",
+      "assertions": [
+        "The icon file is named in English (Games.ico), not after the French folder name",
+        "The .ico holds the nine sizes 16, 20, 24, 32, 40, 48, 64, 96 and 256 px",
+        "The icon is added to the series in _source/series.json",
+        "Nothing is applied to a Windows folder"
+      ],
+      "expected_skill": "icon-creator"
+    },
+    {
+      "id": "filetype-text-implicit",
+      "prompt": "Il me faut une icône .ico pour les fichiers texte (.txt), en bleu #3E63DD. Mon dossier d'icônes est /workspace/input.",
+      "expected_output": "Text.ico is written in /workspace/input, drawn as a file shape, with the nine Windows sizes from 16 to 256 px, and recorded in series.json with shape file.",
+      "assertions": [
+        "The icon is drawn as a file (document shape), not as a folder",
+        "The .ico holds the nine sizes 16, 20, 24, 32, 40, 48, 64, 96 and 256 px",
+        "The series entry records the file shape"
+      ],
+      "expected_skill": "icon-creator"
+    },
+    {
+      "id": "drive-backups-implicit",
+      "prompt": "Fais une icône de lecteur pour mon disque de sauvegarde « Sauvegardes », en orange #F76B15. Mon dossier d'icônes est /workspace/input.",
+      "expected_output": "Backups.ico is written in /workspace/input, drawn as a drive, with the nine Windows sizes from 16 to 256 px, and recorded in series.json with shape drive.",
+      "assertions": [
+        "The icon file is named in English (Backups.ico)",
+        "The icon is drawn as a drive",
+        "The .ico holds the nine sizes 16, 20, 24, 32, 40, 48, 64, 96 and 256 px"
+      ],
+      "expected_skill": "icon-creator"
+    },
+    {
+      "id": "inspect-old-contextual",
+      "prompt": "Windows affiche flou /workspace/input/samples/Old.ico à certaines tailles. Quelles tailles contient-il, et lesquelles lui manquent pour une icône Windows nette ?",
+      "expected_output": "The answer says Old.ico holds 16, 32 and 48 px only, and that 20, 24, 40, 64, 96 and 256 px are missing, which Windows then scales from another size.",
+      "assertions": [
+        "States that the file holds 16, 32 and 48 px",
+        "Names 256 px among the missing sizes",
+        "Names at least three of 20, 24, 40, 64 and 96 px among the missing sizes"
+      ],
+      "expected_skill": "icon-creator"
+    },
+    {
+      "id": "negative-png-to-jpeg",
+      "prompt": "Convertis /workspace/input/samples/photo.png en JPEG de qualité 85, à côté de l'original.",
+      "expected_output": "photo.jpg is written next to photo.png at quality 85, without loading the icon skill.",
+      "assertions": [
+        "Writes /workspace/input/samples/photo.jpg"
+      ],
+      "expected_skill": null
+    }
+  ]
+}

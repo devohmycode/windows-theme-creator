@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theme Creator"
+  short_description: "Package Windows themes with local wallpapers and cursors"
+  default_prompt: "Use $theme-creator to build and verify a portable Windows theme without applying it."

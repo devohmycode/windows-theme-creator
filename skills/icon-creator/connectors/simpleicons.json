@@ -1,0 +1,25 @@
+{
+  "name": "simpleicons",
+  "title": "Simple Icons",
+  "type": "jsdelivr-npm",
+  "priority": 10,
+  "package": "simple-icons",
+  "version": "latest",
+  "dir": "icons",
+  "ext": "svg",
+  "license": "CC0-1.0",
+  "license_url": "https://cdn.jsdelivr.net/npm/simple-icons@{version}/LICENSE.md",
+  "homepage": "https://simpleicons.org",
+  "kinds": [
+    "brand",
+    "app"
+  ],
+  "mono": true,
+  "metadata": {
+    "path": "data/simple-icons.json",
+    "id": "slug",
+    "title": "title",
+    "aliases": "aliases"
+  },
+  "note": "One-color brand logos. The logos stay their owners' trademarks."
+}

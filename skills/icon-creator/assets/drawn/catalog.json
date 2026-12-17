@@ -1,0 +1,681 @@
+{
+  "Games": {
+    "emblem": "gamepad",
+    "color": "#7B61FF"
+  },
+  "Music": {
+    "emblem": "note",
+    "color": "#E5484D"
+  },
+  "Documents": {
+    "emblem": "document",
+    "color": "#3E63DD"
+  },
+  "Videos": {
+    "emblem": "video",
+    "color": "#F76B15"
+  },
+  "Downloads": {
+    "emblem": "download",
+    "color": "#12A594"
+  },
+  "Desktop": {
+    "emblem": "monitor",
+    "color": "#D6409F"
+  },
+  "Pictures": {
+    "emblem": "picture",
+    "color": "#0090FF"
+  },
+  "GitHub": {
+    "emblem": "github",
+    "color": "#8B949E"
+  },
+  "Claude": {
+    "emblem": "spark",
+    "color": "#D97757",
+    "shape": "tile"
+  },
+  "Codex": {
+    "emblem": "codex",
+    "color": "#9B8AFB",
+    "shape": "tile"
+  },
+  "Terminal": {
+    "emblem": "terminal",
+    "color": "#30A46C",
+    "shape": "tile"
+  },
+  "VSCode": {
+    "emblem": "vscode",
+    "color": "#23A9F2",
+    "shape": "tile"
+  },
+  "Cursor": {
+    "emblem": "cursor",
+    "color": "#B5AE9C",
+    "shape": "tile"
+  },
+  "File": {
+    "emblem": "windows",
+    "color": "#0078D4",
+    "shape": "file"
+  },
+  "Notepad": {
+    "emblem": "notepad",
+    "color": "#2EC4B6",
+    "shape": "tile"
+  },
+  "Notes": {
+    "emblem": "sticky",
+    "color": "#B5CC18",
+    "shape": "tile"
+  },
+  "Calendar": {
+    "emblem": "calendar",
+    "color": "#E5484D",
+    "shape": "tile"
+  },
+  "Browser": {
+    "emblem": "globe",
+    "color": "#3D7BFF",
+    "shape": "tile"
+  },
+  "Explorer": {
+    "emblem": "folder",
+    "color": "#FFB224",
+    "shape": "tile"
+  },
+  "HyperV": {
+    "emblem": "server",
+    "color": "#22B8CF",
+    "shape": "tile"
+  },
+  "DriveWindows": {
+    "emblem": "windows-small",
+    "color": "#0078D4",
+    "shape": "drive"
+  },
+  "DriveStorage": {
+    "emblem": "database",
+    "color": "#30A46C",
+    "shape": "drive"
+  },
+  "DriveSSD": {
+    "emblem": "bolt",
+    "color": "#FFB224",
+    "shape": "drive"
+  },
+  "DriveUSB": {
+    "emblem": "usb",
+    "color": "#8E7CF8",
+    "shape": "drive"
+  },
+  "DriveExternal": {
+    "emblem": "eject",
+    "color": "#F76B15",
+    "shape": "drive"
+  },
+  "RecycleBinEmpty": {
+    "emblem": "bin-empty",
+    "color": "#7C93B5",
+    "shape": "tile"
+  },
+  "RecycleBinFull": {
+    "emblem": "bin-full",
+    "color": "#7C93B5",
+    "shape": "tile"
+  },
+  "ThisPC": {
+    "emblem": "computer",
+    "color": "#0078D4",
+    "shape": "tile"
+  },
+  "Network": {
+    "emblem": "network",
+    "color": "#12A594",
+    "shape": "tile"
+  },
+  "User": {
+    "emblem": "person",
+    "color": "#30A46C"
+  },
+  "Icons": {
+    "emblem": "shapes",
+    "color": "#F5A524"
+  },
+  "Settings": {
+    "emblem": "gear",
+    "color": "#9AA7B5",
+    "shape": "tile"
+  },
+  "ControlPanel": {
+    "emblem": "sliders",
+    "color": "#5B8DEF",
+    "shape": "tile"
+  },
+  "TaskManager": {
+    "emblem": "pulse",
+    "color": "#3FCF8E",
+    "shape": "tile"
+  },
+  "RegistryEditor": {
+    "emblem": "cubes",
+    "color": "#22B8CF",
+    "shape": "tile"
+  },
+  "Calculator": {
+    "emblem": "calculator",
+    "color": "#8E9BFF",
+    "shape": "tile"
+  },
+  "SnippingTool": {
+    "emblem": "capture",
+    "color": "#D6409F",
+    "shape": "tile"
+  },
+  "Photos": {
+    "emblem": "image",
+    "color": "#4CC2FF",
+    "shape": "tile"
+  },
+  "Store": {
+    "emblem": "bag",
+    "color": "#0078D4",
+    "shape": "tile"
+  },
+  "PowerShell": {
+    "emblem": "powershell",
+    "color": "#5391FE",
+    "shape": "tile"
+  },
+  "WSL": {
+    "emblem": "penguin",
+    "color": "#F5A524",
+    "shape": "tile"
+  },
+  "Docker": {
+    "emblem": "whale",
+    "color": "#2496ED",
+    "shape": "tile"
+  },
+  "Git": {
+    "emblem": "branch",
+    "color": "#F05033",
+    "shape": "tile"
+  },
+  "VisualStudio": {
+    "emblem": "vs",
+    "color": "#9B6BDF",
+    "shape": "tile"
+  },
+  "GitHubDesktop": {
+    "emblem": "github",
+    "color": "#8A63D2",
+    "shape": "tile"
+  },
+  "Mail": {
+    "emblem": "mail",
+    "color": "#3B9EFF",
+    "shape": "tile"
+  },
+  "MusicPlayer": {
+    "emblem": "headphones",
+    "color": "#E5484D",
+    "shape": "tile"
+  },
+  "VideoPlayer": {
+    "emblem": "play",
+    "color": "#F76B15",
+    "shape": "tile"
+  },
+  "Passwords": {
+    "emblem": "lock",
+    "color": "#FFB224",
+    "shape": "tile"
+  },
+  "FileText": {
+    "emblem": "lines",
+    "color": "#8FA3B8",
+    "shape": "file"
+  },
+  "FileImage": {
+    "emblem": "image",
+    "color": "#0090FF",
+    "shape": "file"
+  },
+  "FileVideo": {
+    "emblem": "play",
+    "color": "#F76B15",
+    "shape": "file"
+  },
+  "FileAudio": {
+    "emblem": "tune",
+    "color": "#D6409F",
+    "shape": "file"
+  },
+  "FileArchive": {
+    "emblem": "zip",
+    "color": "#AD7F58",
+    "shape": "file"
+  },
+  "FilePdf": {
+    "emblem": "acrobat",
+    "color": "#E5484D",
+    "shape": "file"
+  },
+  "FileCode": {
+    "emblem": "code",
+    "color": "#8E7CF8",
+    "shape": "file"
+  },
+  "FileSpreadsheet": {
+    "emblem": "table",
+    "color": "#30A46C",
+    "shape": "file"
+  },
+  "FileExecutable": {
+    "emblem": "window",
+    "color": "#22B8CF",
+    "shape": "file"
+  },
+  "FileShortcut": {
+    "emblem": "shortcut",
+    "color": "#FFB224",
+    "shape": "file"
+  },
+  "Favorites": {
+    "emblem": "star",
+    "color": "#FFC53D"
+  },
+  "Contacts": {
+    "emblem": "people",
+    "color": "#22B8CF"
+  },
+  "Links": {
+    "emblem": "link",
+    "color": "#A5C422"
+  },
+  "Searches": {
+    "emblem": "magnifier",
+    "color": "#8FA3B8"
+  },
+  "SavedGames": {
+    "emblem": "floppy",
+    "color": "#B45AD6"
+  },
+  "OneDrive": {
+    "emblem": "cloud",
+    "color": "#28A8EA"
+  },
+  "Chrome": {
+    "emblem": "chrome",
+    "color": "#4285F4",
+    "shape": "tile"
+  },
+  "Outlook": {
+    "emblem": "outlook",
+    "color": "#0F6CBD",
+    "shape": "tile"
+  },
+  "Bitwarden": {
+    "emblem": "bitwarden",
+    "color": "#175DDC",
+    "shape": "tile"
+  },
+  "VLC": {
+    "emblem": "vlc",
+    "color": "#FF8800",
+    "shape": "tile"
+  },
+  "GoogleCalendar": {
+    "emblem": "google-calendar",
+    "color": "#4C8BF5",
+    "shape": "tile"
+  },
+  "ChatGPT": {
+    "emblem": "rosette",
+    "color": "#10A37F",
+    "shape": "tile"
+  },
+  "Gemini": {
+    "emblem": "gemini",
+    "color": "#8E75B2",
+    "shape": "tile"
+  },
+  "Copilot": {
+    "emblem": "copilot-ms",
+    "color": "#4CC3D9",
+    "shape": "tile"
+  },
+  "GrokBot": {
+    "emblem": "grok",
+    "color": "#C9CED6",
+    "shape": "tile"
+  },
+  "Ollama": {
+    "emblem": "llama",
+    "color": "#D6D3D1",
+    "shape": "tile"
+  },
+  "WisprFlow": {
+    "emblem": "waveform",
+    "color": "#6E79F7",
+    "shape": "tile"
+  },
+  "Zed": {
+    "emblem": "zed",
+    "color": "#084CCF",
+    "shape": "tile"
+  },
+  "Antigravity": {
+    "emblem": "arch",
+    "color": "#6E8BFF",
+    "shape": "tile"
+  },
+  "OpenCode": {
+    "emblem": "opencode",
+    "color": "#C9CED6",
+    "shape": "tile"
+  },
+  "Factory": {
+    "emblem": "factory-logo",
+    "color": "#F97316",
+    "shape": "tile"
+  },
+  "T3Code": {
+    "emblem": "t3",
+    "color": "#EC4899",
+    "shape": "tile"
+  },
+  "Python": {
+    "emblem": "python",
+    "color": "#4B8BBE",
+    "shape": "tile"
+  },
+  "NodeJS": {
+    "emblem": "nodejs",
+    "color": "#5FA04E",
+    "shape": "tile"
+  },
+  "Rust": {
+    "emblem": "rust",
+    "color": "#E2703A",
+    "shape": "tile"
+  },
+  "GitBash": {
+    "emblem": "git-for-windows",
+    "color": "#80B3FF",
+    "shape": "tile"
+  },
+  "CommandPrompt": {
+    "emblem": "prompt-window",
+    "color": "#C9CED6",
+    "shape": "tile"
+  },
+  "WindowsSandbox": {
+    "emblem": "sandbox",
+    "color": "#0078D4",
+    "shape": "tile"
+  },
+  "OhMyPosh": {
+    "emblem": "powerline",
+    "color": "#E879F9",
+    "shape": "tile"
+  },
+  "PowerToys": {
+    "emblem": "toolbox",
+    "color": "#7C83FD",
+    "shape": "tile"
+  },
+  "Raycast": {
+    "emblem": "raycast",
+    "color": "#FF6363",
+    "shape": "tile"
+  },
+  "Everything": {
+    "emblem": "magnifier-plus",
+    "color": "#FF8A3D",
+    "shape": "tile"
+  },
+  "UniGetUI": {
+    "emblem": "package",
+    "color": "#38BDF8",
+    "shape": "tile"
+  },
+  "WizTree": {
+    "emblem": "treemap",
+    "color": "#57B846",
+    "shape": "tile"
+  },
+  "Tailscale": {
+    "emblem": "tailscale",
+    "color": "#C9CED6",
+    "shape": "tile"
+  },
+  "LocalSend": {
+    "emblem": "localsend",
+    "color": "#009999",
+    "shape": "tile"
+  },
+  "Word": {
+    "emblem": "letter-w",
+    "color": "#2B579A",
+    "shape": "tile"
+  },
+  "Excel": {
+    "emblem": "letter-x",
+    "color": "#217346",
+    "shape": "tile"
+  },
+  "PowerPoint": {
+    "emblem": "letter-p",
+    "color": "#D24726",
+    "shape": "tile"
+  },
+  "OneNote": {
+    "emblem": "letter-n",
+    "color": "#7719AA",
+    "shape": "tile"
+  },
+  "Access": {
+    "emblem": "letter-a",
+    "color": "#A4373A",
+    "shape": "tile"
+  },
+  "ToDo": {
+    "emblem": "check",
+    "color": "#2564CF",
+    "shape": "tile"
+  },
+  "TextExpander": {
+    "emblem": "text-expand",
+    "color": "#FF7A59",
+    "shape": "tile"
+  },
+  "MarkText": {
+    "emblem": "markdown",
+    "color": "#8B7CF6",
+    "shape": "tile"
+  },
+  "Translator": {
+    "emblem": "translate",
+    "color": "#14B8A6",
+    "shape": "tile"
+  },
+  "Telegram": {
+    "emblem": "telegram",
+    "color": "#26A5E4",
+    "shape": "tile"
+  },
+  "PhoneLink": {
+    "emblem": "devices",
+    "color": "#3B82F6",
+    "shape": "tile"
+  },
+  "Cubase": {
+    "emblem": "steinberg",
+    "color": "#C90827",
+    "shape": "tile"
+  },
+  "Arturia": {
+    "emblem": "synth",
+    "color": "#FBBF24",
+    "shape": "tile"
+  },
+  "MiniFuse": {
+    "emblem": "audio-interface",
+    "color": "#60A5FA",
+    "shape": "tile"
+  },
+  "Clipchamp": {
+    "emblem": "clapper",
+    "color": "#8B5CF6",
+    "shape": "tile"
+  },
+  "Paint": {
+    "emblem": "palette",
+    "color": "#FB923C",
+    "shape": "tile"
+  },
+  "Camera": {
+    "emblem": "camera",
+    "color": "#94A3B8",
+    "shape": "tile"
+  },
+  "VoiceRecorder": {
+    "emblem": "microphone",
+    "color": "#EF4444",
+    "shape": "tile"
+  },
+  "Netflix": {
+    "emblem": "netflix",
+    "color": "#E50914",
+    "shape": "tile"
+  },
+  "DisneyPlus": {
+    "emblem": "disney-plus",
+    "color": "#2563EB",
+    "shape": "tile"
+  },
+  "PrimeVideo": {
+    "emblem": "prime-video",
+    "color": "#00A8E1",
+    "shape": "tile"
+  },
+  "CanalPlus": {
+    "emblem": "canal-plus",
+    "color": "#D1D5DB",
+    "shape": "tile"
+  },
+  "Steam": {
+    "emblem": "steam",
+    "color": "#66C0F4",
+    "shape": "tile"
+  },
+  "EpicGames": {
+    "emblem": "epic-games",
+    "color": "#C9CED6",
+    "shape": "tile"
+  },
+  "Rockstar": {
+    "emblem": "rockstar",
+    "color": "#FCAF17",
+    "shape": "tile"
+  },
+  "Xbox": {
+    "emblem": "xbox-sphere",
+    "color": "#107C10",
+    "shape": "tile"
+  },
+  "GameBar": {
+    "emblem": "gamepad",
+    "color": "#16A34A",
+    "shape": "tile"
+  },
+  "GeForceNow": {
+    "emblem": "cloud-play",
+    "color": "#76B900",
+    "shape": "tile"
+  },
+  "PSRemotePlay": {
+    "emblem": "playstation",
+    "color": "#0070D1",
+    "shape": "tile"
+  },
+  "NvidiaApp": {
+    "emblem": "nvidia",
+    "color": "#76B900",
+    "shape": "tile"
+  },
+  "MsiCenter": {
+    "emblem": "gauge",
+    "color": "#FF3B30",
+    "shape": "tile"
+  },
+  "MsiAfterburner": {
+    "emblem": "flame",
+    "color": "#F4511E",
+    "shape": "tile"
+  },
+  "LogiOptions": {
+    "emblem": "mouse",
+    "color": "#00B8FC",
+    "shape": "tile"
+  },
+  "IntelGraphics": {
+    "emblem": "chip",
+    "color": "#0071C5",
+    "shape": "tile"
+  },
+  "Flux": {
+    "emblem": "sunset",
+    "color": "#FF9F43",
+    "shape": "tile"
+  },
+  "WindowsSecurity": {
+    "emblem": "shield-check",
+    "color": "#2BB673",
+    "shape": "tile"
+  },
+  "Services": {
+    "emblem": "gears",
+    "color": "#A78BFA",
+    "shape": "tile"
+  },
+  "TaskScheduler": {
+    "emblem": "schedule",
+    "color": "#FACC15",
+    "shape": "tile"
+  },
+  "EventViewer": {
+    "emblem": "warning",
+    "color": "#F59E0B",
+    "shape": "tile"
+  },
+  "ResourceMonitor": {
+    "emblem": "bars",
+    "color": "#4ADE80",
+    "shape": "tile"
+  },
+  "DiskCleanup": {
+    "emblem": "broom",
+    "color": "#2DD4BF",
+    "shape": "tile"
+  },
+  "RemoteDesktop": {
+    "emblem": "remote",
+    "color": "#0EA5E9",
+    "shape": "tile"
+  },
+  "Clock": {
+    "emblem": "clock",
+    "color": "#A5B4FC",
+    "shape": "tile"
+  },
+  "Weather": {
+    "emblem": "weather",
+    "color": "#FCD34D",
+    "shape": "tile"
+  }
+}

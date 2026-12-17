@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'">
+<title>Wallpaper comparison</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3f5f7;--mute:#a9b5c3;--accent:#a1edda;--edge:#303940;--bg:#0e1216}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",sans-serif}
+main{width:min(94%,1660px);margin:38px auto}
+header,nav,footer,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+h1{font-size:clamp(24px,3vw,40px);font-weight:550;letter-spacing:-.03em;margin:4px 0}
+small{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:650}
+p{margin:4px 0;color:var(--mute)}
+nav{margin:24px 0 16px;padding:14px 0;border-block:1px solid var(--edge);justify-content:space-between}
+button,select,a{font:inherit;font-size:14px;font-weight:550;color:inherit;text-decoration:none;background:#1a2229;border:1px solid #39454d;border-radius:8px;cursor:pointer;padding:8px 14px;max-width:100%}
+button:disabled{opacity:.45;cursor:default}
+button:hover:enabled,a:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true],.primary{background:var(--accent);color:#082923;border-color:var(--accent)}
+input{accent-color:var(--accent);cursor:pointer}
+label{cursor:pointer;display:flex;align-items:center;gap:6px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:22px}
+article{background:#161c22;border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+article footer{padding:16px}
+strong{font-size:17px;font-weight:600}
+.scene{position:relative;display:block;overflow:hidden;aspect-ratio:var(--ratio);width:100%;border:0;border-radius:0;padding:0;background:#090d11;cursor:zoom-in}
+.scene img,.stack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene:focus-visible{outline-offset:-4px}
+.hideIcons .icons,.hideShade .shade,.hideRisk .risk,.hideShade .dim,body:not(.hideShade) .raw{display:none}
+.flag{position:absolute;top:14px;right:14px;border:1px solid #ffffff50;background:#101920cc;color:white;border-radius:7px;padding:4px 10px;font:600 14px monospace}
+.meta,.ratio{font-size:13px;color:var(--mute)}
+.warn{color:#ff95a8}
+#notes{margin:20px auto}
+dialog{background:var(--bg);width:100%;height:100%;max-width:none;max-height:none;border:0;padding:12px;color:inherit}
+dialog[open]{display:flex;flex-direction:column;gap:12px}
+dialog .row{padding:0 6px}
+#viewport{flex:1;min-height:0;overflow:auto;display:flex}
+#viewer{margin:auto;flex:none;cursor:default}
+#viewer.split{cursor:ew-resize;touch-action:none}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #000);pointer-events:none}
+#divider:after{content:"\2194";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);background:white;color:black;border-radius:50%;padding:5px 10px;font-size:20px}
+#slider{width:min(500px,80%);margin:0 auto 8px}
+[hidden]{display:none!important}
+@media(max-width:720px){main{margin:18px auto}.tools{gap:7px}button,a,select{padding:7px 10px}select{max-width:75vw}article footer{padding:12px}label{font-size:13px}}
+</style>
+<main>
+<header>
+<div><small>ICON WALLPAPER &nbsp; / &nbsp; COMPARISON</small><h1 id="title"></h1><p id="subtitle"></p></div>
+<div class="tools"><button id="export" disabled>Export favorites</button><button class="primary" id="compare">Compare A / B</button></div>
+</header>
+<nav>
+<div class="tools" id="layers">
+<label><input id="icons" type="checkbox" checked>Desktop icons</label>
+<label><input id="shade" type="checkbox">Shading</label>
+<label><input id="risk" type="checkbox">Low contrast</label>
+</div>
+<div class="tools" id="pair"><label>A <select id="a"></select></label><label>B <select id="b"></select></label></div>
+</nav>
+<div id="grid"></div>
+<p id="chosen" aria-live="polite"></p>
+<p id="notes">Open an image for a full view. Pink marks areas below 4.5:1 for white labels. Clean PNGs exclude all overlays.</p>
+</main>
+<dialog id="modal" aria-label="Wallpaper viewer">
+<div class="row"><strong id="caption"></strong><div class="tools" id="controls"></div>
+<div class="tools"><button id="zoom">1:1</button><button id="full">Full screen</button><button id="close">Close</button></div></div>
+<div id="viewport"><div class="scene" id="viewer"></div></div>
+<input type="range" min="0" max="100" value="50" id="slider" aria-label="Comparison split">
+</dialog>
+<script>
+"use strict";
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const items=data.items, key="wallpaper-"+data.session, [w,h]=data.size;
+const modal=$("modal"), viewer=$("viewer"), slider=$("slider"), viewport=$("viewport");
+const node=(tag,cls="",text="")=>{
+  const el=document.createElement(tag);el.className=cls;el.textContent=text;return el;
+};
+document.documentElement.style.setProperty("--ratio",w+"/"+h);
+$("title").textContent=data.subject;
+$("subtitle").textContent=items.length+" of "+data.total+" proposals  \u00b7  "+w+" \u00d7 "+h+"  \u00b7  Shortcuts: "+data.side;
+let favorites=new Set();
+try{
+  const saved=JSON.parse(localStorage.getItem(key)||"[]");
+  favorites=new Set(items.map(x=>x.id).filter(id=>saved.includes(id)));
+}catch{}
+function paintFavorites(){
+  document.querySelectorAll(".star").forEach((el,i)=>{
+    const on=favorites.has(items[i].id);
+    el.setAttribute("aria-pressed",on);
+    el.textContent=on?"\u2605 Saved":"\u2606 Favorite";
+  });
+  $("export").disabled=!favorites.size;
+  $("chosen").textContent=favorites.size?"Favorites: "+[...favorites].map(x=>"#"+x).join(", "):"";
+  $("export").textContent="Export favorites ("+favorites.size+")";
+}
+$("export").onclick=()=>{
+  const selection=JSON.stringify({session:data.session,favorites:[...favorites]},null,2);
+  const a=node("a");a.href=URL.createObjectURL(new Blob([selection],{type:"application/json"}));
+  a.download="favorites-"+data.session.slice(0,8)+".json";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+function stack(i){
+  const box=node("div","stack");
+  const file=String(i+1);
+  for(const [name,cls] of [[file,""],[file+"-shade","shade"],[file+"-risk","risk raw"],[file+"-dim-risk","risk dim"],["icons","icons"]]){
+    const img=node("img",cls);img.src=name+".png";img.alt="";img.draggable=false;box.append(img);
+  }
+  return box;
+}
+const nameOf=i=>"#"+items[i].id+"  "+items[i].provider+" / "+items[i].model;
+items.forEach((item,i)=>{
+  for(const s of [$("a"),$("b")])s.add(new Option(nameOf(i),String(i)));
+  const card=node("article"), pic=node("button","scene"), foot=node("footer");
+  pic.setAttribute("aria-label","View "+nameOf(i));pic.onclick=()=>openViewer(i);
+  pic.append(stack(i),node("span","flag","#"+item.id));
+  const desc=node("div"), actions=node("div","tools");
+  desc.append(node("strong","",item.provider+" / "+item.model),node("div","meta",item.source+" \u00b7 "+item.cost),node("div","ratio"));
+  const star=node("button","star"), link=node("a","","Clean PNG");
+  star.onclick=()=>{
+    if(!favorites.delete(item.id))favorites.add(item.id);
+    try{localStorage.setItem(key,JSON.stringify([...favorites]))}catch{}
+    paintFavorites();
+  };
+  link.href=(i+1)+".png";link.download="wallpaper-"+item.id+".png";
+  actions.append(star,link);foot.append(desc,actions);card.append(pic,foot);$("grid").append(card);
+});
+paintFavorites();
+function layers(){
+  for(const id of ["icons","shade","risk"])
+    document.body.classList.toggle("hide"+id[0].toUpperCase()+id.slice(1),!$(id).checked);
+  document.querySelectorAll(".ratio").forEach((label,i)=>{
+    const ratio=items[i].ratios[+$("shade").checked];
+    label.classList.toggle("warn",ratio!==null&&ratio<4.5);
+    label.textContent=ratio===null?"":"Minimum contrast "+ratio.toFixed(2)+":1";
+  });
+}
+$("layers").onchange=layers;layers();
+if(data.side==="none")$("layers").hidden=$("notes").hidden=true;
+$("pair").hidden=$("compare").hidden=items.length<2;
+$("b").selectedIndex=1;
+$("a").onchange=$("b").onchange=()=>{$("compare").disabled=$("a").value===$("b").value};
+$("compare").onclick=()=>openViewer(+$("a").value,+$("b").value);
+let native=false;
+function resize(){
+  const scale=native?1/window.devicePixelRatio:Math.min(viewport.clientWidth/w,viewport.clientHeight/h);
+  viewer.style.width=w*scale+"px";viewer.style.height=h*scale+"px";
+  $("zoom").textContent=native?"Fit":"1:1";
+}
+new ResizeObserver(resize).observe(viewport);
+function split(){
+  viewer.style.setProperty("--cut",slider.value+"%");
+  viewer.lastElementChild.style.left=slider.value+"%";
+  viewer.firstElementChild.nextElementSibling.style.clipPath="inset(0 0 0 "+slider.value+"%)";
+}
+slider.oninput=split;
+function scrub(e){
+  if(slider.hidden||!viewer.hasPointerCapture(e.pointerId))return;
+  const r=viewer.getBoundingClientRect();
+  slider.value=(e.clientX-r.left)/r.width*100;split();
+}
+viewer.onpointerdown=e=>{viewer.setPointerCapture(e.pointerId);scrub(e)};
+viewer.onpointermove=scrub;
+function openViewer(i,j){
+  native=false;slider.hidden=j===undefined;
+  viewer.classList.toggle("split",!slider.hidden);viewer.replaceChildren(stack(i));
+  $("caption").textContent=nameOf(i);
+  if(!slider.hidden){
+    $("caption").textContent+="   |   "+nameOf(j);
+    const line=node("div");line.id="divider";viewer.append(stack(j),line);
+    slider.value=50;split();
+  }
+  $("controls").append($("layers"));modal.showModal();resize();
+}
+$("zoom").onclick=()=>{native=!native;resize()};
+$("full").hidden=!document.fullscreenEnabled;
+$("full").onclick=async()=>{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+};
+document.onfullscreenchange=()=>{$("full").textContent=document.fullscreenElement?"Exit full screen":"Full screen"};
+$("close").onclick=()=>modal.close();
+modal.onclose=()=>{
+  if(document.fullscreenElement)document.exitFullscreen();
+  document.querySelector("nav").prepend($("layers"));viewer.replaceChildren();
+};
+</script>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "dashboard-icons",
+  "title": "Dashboard Icons (homarr-labs)",
+  "type": "jsdelivr-gh",
+  "priority": 40,
+  "repo": "homarr-labs/dashboard-icons",
+  "ref": "main",
+  "dir": "svg",
+  "ext": "svg",
+  "listing": "github",
+  "license": "Apache-2.0",
+  "license_url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@{pin}/LICENSE",
+  "homepage": "https://dashboardicons.com",
+  "kinds": [
+    "app",
+    "brand"
+  ],
+  "mono": false,
+  "metadata": {
+    "path": "metadata.json",
+    "id": "@key",
+    "aliases": "aliases"
+  },
+  "note": "Application and service icons. The repository is over jsDelivr's 50 MB listing limit: it is listed through the GitHub API."
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Harbor Mist",
+  "concept": "Quiet blue slate, foggy glass and a copper accent inspired by a harbor at dawn.",
+  "preferred": "dark",
+  "palette": [
+    "#132532",
+    "#29434F",
+    "#8BA6AC",
+    "#E5EDEB",
+    "#D99062"
+  ],
+  "accent": "#D99062",
+  "style": {
+    "material": "Frosted glass on slate",
+    "texture": "Soft grain on broad surfaces",
+    "lighting": "Cool diffuse light from the upper left",
+    "geometry": "Soft corners and narrow outlines",
+    "depth": "Two levels above the backdrop",
+    "shadow": "Short, low-opacity ambient shadow",
+    "radiusPx": 14,
+    "borderPx": 1
+  },
+  "typography": {
+    "family": "Segoe UI",
+    "sizePx": 15,
+    "weight": 500
+  },
+  "motion": {
+    "description": "Fade panels in gently. Respect reduced motion.",
+    "durationMs": 180,
+    "easing": "ease-out"
+  },
+  "sound": {
+    "character": "Soft wood and distant bells",
+    "notification": "A single damped note",
+    "warning": "Two separated descending notes"
+  },
+  "components": {
+    "icons": "Slate tiles with pale symbols and a copper rim.",
+    "cursors": "Dark pointer with a light outline and a clear tip.",
+    "wallpaper": "Distant boats on the right, calm water on the left.",
+    "windows": "Matte panels with a subtle light edge.",
+    "widgets": "Compact clock with copper marks and large numerals.",
+    "terminal": "Use neutral text and reserve copper for the prompt."
+  }
+}

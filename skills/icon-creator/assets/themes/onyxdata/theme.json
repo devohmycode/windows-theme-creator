@@ -1,0 +1,33 @@
+{
+  "name": "onyxdata",
+  "version": 1,
+  "description": "the built-in style onyx written as data: near-black tile, brushed silver emblem, one look for the series",
+  "source": {"kind": "image", "origin": "styles_advanced.style_onyx", "license": "original work"},
+  "color": {"fixed": "#1A1A1A"},
+  "plate": {
+    "margin": 0.025,
+    "ratio": 0.27,
+    "corner": "quadratic",
+    "fill": {"angle": 90, "stops": [[0, "#212121"], [1, "#0D0D0D"]]},
+    "rim": {"width": 2, "color": "#FFFFFF", "top": 0.26, "sides": 0.065, "bottom": 0.10, "band": 0.05, "from": 64},
+    "flap": "#5E5E5E",
+    "led": "#E4E4E4"
+  },
+  "emblem": {
+    "paint": "mono",
+    "share": 0.7303,
+    "gradient": {"angle": 90, "stops": [[0, "#F4F4F4"], [0.55, "#D6D6D6"], [1, "#B4B4B4"]]},
+    "shadow": {"color": "#000000", "opacity": 0.55, "dy": 0.012, "blur": 0.018, "from": 32}
+  },
+  "sizes": {
+    "16": {"plate": {"margin": 0.0625, "fill": "#181818", "flap": "#6A6A6A"}, "emblem": {"gradient": null, "color": "#E4E4E4"}},
+    "20": {"plate": {"margin": 0.05, "fill": "#181818", "flap": "#6A6A6A"}, "emblem": {"gradient": null, "color": "#E4E4E4"}},
+    "24": {"plate": {"margin": 0.0416667, "fill": "#181818", "flap": "#6A6A6A"}, "emblem": {"gradient": null, "color": "#E4E4E4"}},
+    "32": {"plate": {"margin": 0.03125}},
+    "40": {"plate": {"margin": 0.025}},
+    "48": {"plate": {"margin": 0.0208333}},
+    "64": {"plate": {"margin": 0.03125}},
+    "96": {"plate": {"margin": 0.0208333}},
+    "256": {"plate": {"margin": 0.0234375}}
+  }
+}

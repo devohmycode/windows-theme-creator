@@ -1,0 +1,7 @@
+{
+  "style": "flat",
+  "sizes": [16, 20, 24, 32, 40, 48, 64, 96, 256],
+  "icons": {
+    "Music": {"emblem": "music", "color": "#8E4EC6"}
+  }
+}

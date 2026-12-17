@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" data-box="12 18 28 30">
+  <!-- Override for 40 px: master.svg at 2 pixels per cell, on whole pixels. -->
+  <g id="shape"><g transform="translate(12 18) scale(2)"><g xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="8" height="6" rx="1" />
+  </g>
+  </g></g>
+  <g id="details"><g transform="translate(12 18) scale(2)"><g xmlns="http://www.w3.org/2000/svg">
+    <path d="M3,1.5 L6,3 L3,4.5 Z" />
+  </g>
+</g></g>
+</svg>

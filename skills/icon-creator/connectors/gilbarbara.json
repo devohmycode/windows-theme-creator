@@ -1,0 +1,19 @@
+{
+  "name": "gilbarbara",
+  "title": "SVG Logos (gilbarbara/logos)",
+  "type": "jsdelivr-gh",
+  "priority": 20,
+  "repo": "gilbarbara/logos",
+  "ref": "main",
+  "dir": "logos",
+  "ext": "svg",
+  "license": "CC0-1.0",
+  "license_url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@{pin}/LICENSE.txt",
+  "homepage": "https://svgporn.com",
+  "kinds": [
+    "brand",
+    "app"
+  ],
+  "mono": false,
+  "note": "Colored logos; '-icon' variants are the symbol without the wordmark."
+}

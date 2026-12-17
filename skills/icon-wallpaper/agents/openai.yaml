@@ -1,0 +1,4 @@
+interface:
+  display_name: "Icon Wallpaper"
+  short_description: "Design original wallpapers inspired by local icons"
+  default_prompt: "Use $icon-wallpaper to design an original scene from my icons and check desktop readability."

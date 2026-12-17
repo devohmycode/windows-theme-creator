@@ -1,0 +1,27 @@
+{
+  "name": "selfhst",
+  "title": "selfh.st icons",
+  "type": "jsdelivr-gh",
+  "priority": 30,
+  "repo": "selfhst/icons",
+  "ref": "main",
+  "dir": "svg",
+  "ext": "svg",
+  "listing": "github",
+  "license": "CC-BY-4.0",
+  "license_url": "https://cdn.jsdelivr.net/gh/selfhst/icons@{pin}/LICENSE",
+  "homepage": "https://selfh.st/icons",
+  "kinds": [
+    "app",
+    "brand"
+  ],
+  "mono": false,
+  "credit": "Icons by selfh.st/icons (CC BY 4.0)",
+  "metadata": {
+    "path": "index.json",
+    "id": "Reference",
+    "title": "Name",
+    "aliases": "Tags"
+  },
+  "note": "Application icons, many with -dark and -light variants. The repository is over jsDelivr's 50 MB listing limit: it is listed through the GitHub API."
+}

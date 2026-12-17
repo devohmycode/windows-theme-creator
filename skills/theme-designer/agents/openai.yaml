@@ -1,0 +1,4 @@
+interface:
+  display_name: "Theme Designer"
+  short_description: "Design a Windows theme from icons, artwork or a brief"
+  default_prompt: "Use $theme-designer to define a coordinated Windows theme and preview both light and dark variants."

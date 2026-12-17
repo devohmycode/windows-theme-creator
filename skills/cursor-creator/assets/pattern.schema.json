@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cursor motif layers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [ "motifs" ],
+  "properties": {
+    "motifs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/layer" },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "ornament": { "enum": [ "subtle", "balanced", "faithful", "ornate" ] }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "items": { "type": "number", "minimum": -4, "maximum": 4 },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "color": {
+      "type": "string",
+      "pattern": "^(primary|secondary|highlight|outline|#[0-9A-Fa-f]{6})$"
+    },
+    "primitive": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "pitch", "ratio", "angle", "skew", "diameter", "shape", "endColor" ],
+          "properties": {
+            "type": { "const": "pointLattice" },
+            "pitch": { "type": "number", "minimum": 0.005, "maximum": 0.4 },
+            "ratio": { "type": "number", "minimum": 0.125, "maximum": 8 },
+            "angle": { "type": "number", "minimum": -180, "maximum": 180 },
+            "skew": { "type": "number", "minimum": 30, "maximum": 150 },
+            "diameter": { "type": "number", "minimum": 0.1, "maximum": 0.95 },
+            "shape": { "enum": [ "circle", "rounded" ] },
+            "endColor": { "$ref": "#/$defs/color" },
+            "inactive": { "$ref": "#/$defs/color" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "from", "to" ],
+          "properties": {
+            "type": { "const": "line" },
+            "from": { "$ref": "#/$defs/point" },
+            "to": { "$ref": "#/$defs/point" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "points" ],
+          "properties": {
+            "type": { "const": "curve" },
+            "points": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/point" },
+              "minItems": 3,
+              "maxItems": 4
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "points" ],
+          "properties": {
+            "type": { "const": "polygon" },
+            "points": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/point" },
+              "minItems": 3,
+              "maxItems": 64
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "points" ],
+          "properties": {
+            "type": { "const": "path" },
+            "points": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/point" },
+              "minItems": 2,
+              "maxItems": 64
+            },
+            "closed": { "enum": [ true, false ] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "center", "radius", "startAngle", "endAngle" ],
+          "properties": {
+            "type": { "const": "arc" },
+            "center": { "$ref": "#/$defs/point" },
+            "radius": { "type": "number", "minimum": 0.001, "maximum": 4 },
+            "startAngle": { "type": "number", "minimum": -720, "maximum": 720 },
+            "endAngle": { "type": "number", "minimum": -720, "maximum": 720 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "center", "radius" ],
+          "properties": {
+            "type": { "const": "circle" },
+            "center": { "$ref": "#/$defs/point" },
+            "radius": { "type": "number", "minimum": 0.001, "maximum": 4 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "from", "to" ],
+          "properties": {
+            "type": { "const": "rectangle" },
+            "from": { "$ref": "#/$defs/point" },
+            "to": { "$ref": "#/$defs/point" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "columns", "rows" ],
+          "properties": {
+            "type": { "const": "grid" },
+            "columns": { "type": "integer", "minimum": 0, "maximum": 32 },
+            "rows": { "type": "integer", "minimum": 0, "maximum": 32 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "points" ],
+          "properties": {
+            "type": { "const": "voronoi" },
+            "points": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/point" },
+              "minItems": 2,
+              "maxItems": 32
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "from", "to", "amplitude", "cycles" ],
+          "properties": {
+            "type": { "const": "wave" },
+            "from": { "$ref": "#/$defs/point" },
+            "to": { "$ref": "#/$defs/point" },
+            "amplitude": { "$ref": "#/$defs/unit" },
+            "cycles": { "type": "number", "minimum": 0.25, "maximum": 12 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "center", "radius", "turns" ],
+          "properties": {
+            "type": { "const": "spiral" },
+            "center": { "$ref": "#/$defs/point" },
+            "radius": { "type": "number", "minimum": 0.001, "maximum": 4 },
+            "turns": { "type": "number", "minimum": 0.25, "maximum": 12 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "data" ],
+          "properties": {
+            "type": { "const": "stencil" },
+            "data": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9+/]{1536}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "inset" ],
+          "properties": {
+            "type": { "const": "contour" },
+            "inset": { "type": "number", "minimum": 0, "maximum": 6 }
+          }
+        }
+      ]
+    },
+    "transform": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "center", "startAngle", "endAngle", "count" ],
+          "properties": {
+            "type": { "const": "radialRepeat" },
+            "center": { "$ref": "#/$defs/point" },
+            "startAngle": { "type": "number", "minimum": -720, "maximum": 720 },
+            "endAngle": { "type": "number", "minimum": -720, "maximum": 720 },
+            "count": { "type": "integer", "minimum": 1, "maximum": 48 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "delta", "count" ],
+          "properties": {
+            "type": { "const": "repeat" },
+            "delta": { "$ref": "#/$defs/point" },
+            "count": { "type": "integer", "minimum": 1, "maximum": 48 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "axis" ],
+          "properties": {
+            "type": { "const": "mirror" },
+            "axis": { "enum": [ "x", "y" ] },
+            "center": { "$ref": "#/$defs/point" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "angle" ],
+          "properties": {
+            "type": { "const": "rotate" },
+            "angle": { "type": "number", "minimum": -720, "maximum": 720 },
+            "center": { "$ref": "#/$defs/point" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "factor" ],
+          "properties": {
+            "type": { "const": "scale" },
+            "factor": { "type": "number", "minimum": 0.01, "maximum": 4 },
+            "center": { "$ref": "#/$defs/point" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "delta" ],
+          "properties": {
+            "type": { "const": "offset" },
+            "delta": { "$ref": "#/$defs/point" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "amplitude", "cycles" ],
+          "properties": {
+            "type": { "const": "warp" },
+            "amplitude": { "$ref": "#/$defs/unit" },
+            "cycles": { "type": "number", "minimum": 0.25, "maximum": 12 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "type", "amount" ],
+          "properties": {
+            "type": { "const": "jitter" },
+            "amount": { "$ref": "#/$defs/unit" }
+          }
+        }
+      ]
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [ "id", "primitive", "stroke" ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,39}$"
+        },
+        "primitive": { "$ref": "#/$defs/primitive" },
+        "stroke": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "color", "width" ],
+          "properties": {
+            "color": { "$ref": "#/$defs/color" },
+            "width": { "type": "number", "minimum": 0.1, "maximum": 3 },
+            "metallic": { "$ref": "#/$defs/unit" },
+            "bevel": { "$ref": "#/$defs/unit" },
+            "opacity": { "$ref": "#/$defs/unit" }
+          }
+        },
+        "fill": { "$ref": "#/$defs/color" },
+        "transform": {
+          "oneOf": [
+            { "$ref": "#/$defs/transform" },
+            {
+              "type": "array",
+              "items": { "$ref": "#/$defs/transform" },
+              "minItems": 1,
+              "maxItems": 6
+            }
+          ]
+        },
+        "anchor": { "enum": [ "tip", "base", "center", "centroid", "hotspot", "widestPoint", "left", "right", "top" ] },
+        "align": { "enum": [ "inward", "principalAxis", "fixed" ] },
+        "origin": { "$ref": "#/$defs/point" },
+        "clip": { "enum": [ "body", "spinner" ] },
+        "op": { "enum": [ "paint", "intersect", "subtract" ] },
+        "minSize": { "enum": [ 32, 48, 64, 96, 128 ] },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2,20}$"
+          },
+          "minItems": 1,
+          "maxItems": 17
+        }
+      }
+    }
+  }
+}

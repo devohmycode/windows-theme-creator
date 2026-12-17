@@ -1,0 +1,15 @@
+{
+  "name": "website",
+  "title": "The website's own icon",
+  "type": "website",
+  "priority": 90,
+  "license": "NOASSERTION",
+  "license_url": "",
+  "homepage": "",
+  "kinds": [
+    "brand",
+    "app"
+  ],
+  "mono": false,
+  "note": "The icon a site declares (link rel icon, apple-touch-icon, mask-icon, web manifest): its owner's trademark, for use on this PC only. Prefers SVG, else the largest PNG; a PNG needs mono_logo.py to become a one-color logo."
+}

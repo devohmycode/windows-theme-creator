@@ -1,0 +1,4 @@
+interface:
+  display_name: "Avatar Creator"
+  short_description: "Prepare account pictures for square and circular crops"
+  default_prompt: "Use $avatar-creator to frame a local subject for square and circular account pictures at several sizes."

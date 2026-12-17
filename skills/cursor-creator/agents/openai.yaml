@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cursor Creator"
+  short_description: "Match Windows cursors to icon motifs and materials"
+  default_prompt: "Use $cursor-creator to preview a Windows cursor set that matches the motifs and materials of my icons and verify its hotspots before installation."

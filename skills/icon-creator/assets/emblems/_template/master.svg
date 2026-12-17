@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.4 4 39.2 37.6">
+  <!-- Emblem template: copy this folder to _source/emblems/<name>/ and redraw.
+       - viewBox = tight box around the drawing: the script fits it into the emblem zone.
+       - id="shape"   : the silhouette (one or more paths).
+       - id="details" : what stands out from the silhouette (knocked out in single-color styles,
+                        laid in white in the fluent style).
+       - No fill attribute: the style paints. A stroke takes the color of its group. -->
+  <g id="shape">
+    <path d="M24,4 L29.4,17.5 L43.6,18.4 L32.7,27.4 L36.2,41.6 L24,33.7 L11.8,41.6 L15.3,27.4 L4.4,18.4 L18.6,17.5 Z"/>
+  </g>
+  <g id="details">
+    <circle cx="24" cy="25" r="4"/>
+  </g>
+</svg>

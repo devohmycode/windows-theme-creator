@@ -1,0 +1,49 @@
+{
+  "name": "text",
+  "description": "Text: lines of text, the last one shorter. The skill's example: a grid master, a 16 px pattern drafted by --sketch, 20 and 24 px patterns retouched by hand (one more line each), overrides from 32 to 256 px written by --override all.",
+  "license": "original work",
+  "pixels": {
+    "16": {
+      "origin": [4, 6],
+      "pattern": [
+        "########",
+        "........",
+        "########",
+        "........",
+        "########",
+        "........",
+        "#####..."
+      ]
+    },
+    "20": {
+      "origin": [5, 8],
+      "pattern": [
+        "##########",
+        "..........",
+        "##########",
+        "..........",
+        "##########",
+        "..........",
+        "##########",
+        "..........",
+        "######...."
+      ]
+    },
+    "24": {
+      "origin": [6, 9],
+      "pattern": [
+        "############",
+        "............",
+        "############",
+        "............",
+        "############",
+        "............",
+        "############",
+        "............",
+        "############",
+        "............",
+        "#######....."
+      ]
+    }
+  }
+}

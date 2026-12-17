@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cursor material",
+  "dependentRequired": { "ornament": ["motifs"] },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "name",
+    "method",
+    "detail",
+    "body",
+    "sampleCount",
+    "palette",
+    "structure",
+    "surface",
+    "geometry",
+    "lighting",
+    "textureSource",
+    "tiles"
+  ],
+  "properties": {
+    "motifs": { "$ref": "pattern.schema.json#/properties/motifs" },
+    "ornament": { "$ref": "pattern.schema.json#/properties/ornament" },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "not": {
+        "pattern": "^(con|prn|aux|nul|com[0-9]|lpt[0-9])$"
+      }
+    },
+    "method": {
+      "enum": [
+        "procedural",
+        "extract",
+        "hybrid",
+        "texture"
+      ]
+    },
+    "detail": {
+      "enum": [
+        "subtle",
+        "balanced",
+        "rich"
+      ]
+    },
+    "body": {
+      "enum": [
+        "dark",
+        "light"
+      ]
+    },
+    "sampleCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "secondary",
+        "highlight",
+        "outline"
+      ],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/color"
+        },
+        "secondary": {
+          "$ref": "#/$defs/color"
+        },
+        "highlight": {
+          "$ref": "#/$defs/color"
+        },
+        "outline": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "density",
+        "irregularity",
+        "seamWidth"
+      ],
+      "properties": {
+        "pattern": {
+          "enum": [
+            "smooth",
+            "grain",
+            "cells",
+            "weave",
+            "stripes"
+          ]
+        },
+        "density": {
+          "$ref": "#/$defs/unit"
+        },
+        "irregularity": {
+          "$ref": "#/$defs/unit"
+        },
+        "seamWidth": {
+          "$ref": "#/$defs/unit"
+        }
+      }
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "roughness",
+        "gloss",
+        "textureStrength",
+        "metallic",
+        "transmission"
+      ],
+      "properties": {
+        "roughness": {
+          "$ref": "#/$defs/unit"
+        },
+        "gloss": {
+          "$ref": "#/$defs/unit"
+        },
+        "textureStrength": {
+          "$ref": "#/$defs/unit"
+        },
+        "metallic": {
+          "$ref": "#/$defs/unit"
+        },
+        "transmission": {
+          "$ref": "#/$defs/unit"
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bevel",
+        "depth"
+      ],
+      "properties": {
+        "bevel": {
+          "$ref": "#/$defs/unit"
+        },
+        "depth": {
+          "$ref": "#/$defs/unit"
+        }
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direction",
+        "reflection",
+        "shadow"
+      ],
+      "properties": {
+        "direction": {
+          "enum": [
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right"
+          ]
+        },
+        "reflection": {
+          "$ref": "#/$defs/unit"
+        },
+        "shadow": {
+          "$ref": "#/$defs/unit"
+        }
+      }
+    },
+    "textureSource": {
+      "enum": [
+        "icons",
+        "external",
+        "none"
+      ]
+    },
+    "tiles": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9+/]{1366}==$",
+        "description": "Base64 encoded 32 by 32 unsigned grayscale texture, row major."
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "procedural"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "textureSource": {
+            "const": "none"
+          },
+          "tiles": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "textureSource": {
+            "enum": [
+              "icons",
+              "external"
+            ]
+          },
+          "tiles": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "method": {
+            "const": "texture"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "textureSource": {
+            "const": "external"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "iconify",
+  "title": "Iconify (200+ open icon sets)",
+  "type": "iconify",
+  "priority": 50,
+  "prefixes": [],
+  "license": "NOASSERTION",
+  "license_url": "https://iconify.design/docs/licenses/",
+  "homepage": "https://icon-sets.iconify.design",
+  "kinds": [
+    "brand",
+    "app",
+    "pictogram",
+    "emoji"
+  ],
+  "mono": false,
+  "note": "One search across every Iconify set; the license is each set's own (read from the API). Ids are <set>/<icon>, e.g. logos/firefox."
+}

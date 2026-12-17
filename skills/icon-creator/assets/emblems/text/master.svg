@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 7">
+  <!-- Text: four lines of text, the last one shorter. The skill's example emblem, for a file icon
+       (see SKILL.md: the icon "Text", emblem "text", color #3E63DD, shape "file").
+       Drawn on a grid of cells (8 x 7), every edge on a whole cell: the sketch reads it at 1 pixel
+       per cell for the 16 px pattern, the overrides place it at 2 to 16 pixels per cell from 32 to
+       256 px, so its edges land on whole pixels at every size.
+       "shape" = the lines; "details" = none (what would stand out from the shape: knocked out,
+       or laid in white in the fluent style). The style decides the colors: no fill attribute.
+       No double hyphen in an XML comment: the file would not parse. -->
+  <g id="shape">
+    <rect x="0" y="0" width="8" height="1" rx="0.3"/>
+    <rect x="0" y="2" width="8" height="1" rx="0.3"/>
+    <rect x="0" y="4" width="8" height="1" rx="0.3"/>
+    <rect x="0" y="6" width="5" height="1" rx="0.3"/>
+  </g>
+  <g id="details"/>
+</svg>

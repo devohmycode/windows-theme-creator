@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terminal Creator"
+  short_description: "Design terminal palettes and manage Oh My Posh themes"
+  default_prompt: "Use $terminal-creator to create and preview Windows Terminal palettes and Oh My Posh themes. Apply a theme only when I ask."

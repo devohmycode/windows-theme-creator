@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; font-src data:; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Type study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#1b222e;--line:#cfcabe;--muted:#555c68;--paper:#fffdf8;--accent:#175e64;font:15px/1.45 'Segoe UI',sans-serif}
+body.dark{background:#121822;color:#f6f3ed;--line:#3d4554;--muted:#c0c6d0;--paper:#1b2330;--accent:#80dedc;color-scheme:dark}
+main{width:min(1480px,93%);margin:auto;padding:28px 0 42px}
+header,nav,.top,.pair,.source,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:20px}
+h1,h2,p{margin:0}h1{font:500 clamp(38px,5vw,72px)/1.15 Georgia,serif;letter-spacing:-.04em}
+small,.tag,h2,.num{font:600 11px/1.3 'Segoe UI',sans-serif;letter-spacing:.13em;text-transform:uppercase}
+small,.hint,.source,.foot{color:var(--muted)}
+.strip{display:flex;gap:clamp(5px,.8vw,15px)}img{width:clamp(37px,5.3vw,78px);height:auto;object-fit:contain}
+nav{padding:18px 0;justify-content:flex-start;gap:14px}label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+input,button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:8px 11px;max-width:100%}
+button,select{cursor:pointer}button:hover,select:hover{border-color:currentColor}input[type=range]{accent-color:var(--accent);width:100px;padding:0}
+#word{width:175px}#night{margin-left:auto}.pair{flex-wrap:nowrap;gap:6px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:18px;align-items:stretch}
+article{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;container-type:inline-size}
+.top{border-bottom:1px solid var(--line);padding:17px 6%;justify-content:flex-start}
+.num{color:var(--accent)}h2{font-size:12px}.top .no{margin-left:auto}
+.block{padding:20px 6%;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.source{font:12px 'Segoe UI',sans-serif;gap:6px}.source b{font-size:14px;color:var(--ink,inherit)}.source a{color:inherit;text-underline-offset:3px}
+.display{font-size:calc(12cqw * var(--zoom,1));line-height:1.16;min-height:2.55em;display:flex;align-items:center;letter-spacing:-.025em;padding:.2em 0;overflow-wrap:anywhere}
+.body{margin:14px 0 10px;font-size:calc(18px * var(--zoom,1));line-height:1.5;min-height:4.5em}
+.letters{font-size:calc(16px * var(--zoom,1));color:var(--muted)}
+.terminal{color:#ebeef2;background:#101824;border-radius:8px;padding:14px;margin-top:15px;font-size:calc(14px * var(--zoom,1));line-height:1.8}
+.shell{display:flex;justify-content:space-between;gap:.3em;flex-wrap:wrap}
+.path{background:var(--chip,#30577d);color:var(--chipfg,white);padding:0 6px}
+.ok{color:#90e8bc}.cmd{color:#accbff}.terminal .hint{color:#b4bdce}
+.hint{font:12px/1.5 'Segoe UI',sans-serif;margin-top:10px}
+.foot{padding:18px 0;gap:10px;font-size:13px}a{color:inherit}article .block:last-child{border:0}
+#notice{color:#b33d37;font-weight:600}.dark #notice{color:#ffa697}#notice:empty{display:none}
+@media(max-width:850px){#night{margin-left:0}nav{gap:10px}.top{padding:14px 6%}}
+@media(max-width:430px){nav label{flex-wrap:wrap}main{width:91%}.pair{flex-wrap:wrap}.strip{width:100%;justify-content:space-between}}
+</style></head>
+<body><main>
+<header><div><small>Type specimen &nbsp; / &nbsp; Windows</small><h1></h1></div><div class="strip"></div></header>
+<nav>
+<label>Sample <input id="word" maxlength="70" value="Radiance"></label>
+<label>Scale <input id="zoom" type="range" min="75" max="140" value="100" step="5"><output>100%</output></label>
+<select id="pick" aria-label="View a pairing"><option value="all">Compare all</option></select>
+<button id="night" aria-pressed="false">Dark paper</button><button id="save">Save selection</button>
+</nav>
+<p id="notice" role="status"></p><div id="grid"></div>
+<div class="foot"><span id="meta"></span><span>Local preview · No settings changed</span></div>
+</main>
+<script>
+const doc=/*DATA*/;
+const $=q=>document.querySelector(q);
+const el=(tag,cls="",text="")=>{const x=document.createElement(tag);x.className=cls;x.textContent=text;return x};
+document.title=doc.name+" · Type study";$('h1').textContent=doc.name;
+for(const icon of doc.icons){let im=el('img');im.alt=icon.name;im.src=icon.file;$('.strip').append(im)}
+if(doc.accent){
+ const c=doc.accent.slice(1).match(/../g).map(h=>parseInt(h,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+ document.body.style.setProperty('--chip',doc.accent);
+ document.body.style.setProperty('--chipfg',c[0]*.2126+c[1]*.7152+c[2]*.0722>.179?'#10131c':'#fff');
+}
+const missing=[], names=Object.keys(doc.fonts);
+async function load(name,i){
+ const f=doc.fonts[name],alias='Specimen'+i;
+ const source=files[name]?'url(data:font/ttf;base64,'+files[name]+') format("truetype")':
+ [f.face,name].map(s=>'local('+JSON.stringify(s)+')').join(',');
+ try{const font=await new FontFace(alias,source).load(); document.fonts.add(font);return alias}
+ catch(e){missing.push(name);return f.category==='monospace'?'monospace':'serif'}
+}
+function source(name){
+ const f=doc.fonts[name],bar=el('div','source'), label=el('b','',name+(f.weight===400?'':' · '+f.weight));
+ bar.append(label);
+ if(f.source==='google'){
+ const link=el('a','','Google Fonts · OFL');link.href=f.file.replace('regular.ttf','OFL.txt');link.target='_blank';link.rel='noopener';bar.append(link)
+ }else bar.append(el('span','',missing.includes(name)?'Unavailable':'Installed'));
+ return bar
+}
+function show(){
+ $('#grid').replaceChildren();const pick=$('#pick').value;
+ $('#save').hidden=pick==='all';
+ doc.sets.forEach((s,i)=>{
+ if(pick!=='all' && +pick!==i)return;
+ const item=el('article'),top=el('div','top');
+ top.append(el('span','num',String(i+1).padStart(2,'0')),el('h2','',s.label));
+ const focus=el('button','no',pick==='all'?'Select':'Compare all');
+ focus.onclick=()=>{$('#pick').value=pick==='all'?i:'all';show()};top.append(focus)
+ const title=el('div','block'),d=el('div','display',$('#word').value||doc.name);
+ d.style.fontFamily=family[s.display];d.style.fontSize="min(calc(12cqw * var(--zoom,1)),90px)";
+ title.append(source(s.display),d,el('div','hint','Display · '+(doc.fonts[s.display].french?'French sample covered':'Check accented characters')));
+ const body=el('div','block'),p=el('p','body','A quiet study of light and colour. Fine outlines hold each shape together, even at small sizes.');
+ const letters=el('div','letters','ÀÉÊŒ æ ç œ ü ÿ  ·  0123456789');
+ p.style.fontFamily=letters.style.fontFamily=family[s.text];body.append(source(s.text),p,letters);
+ const terminal=el('div','block'),box=el('div','terminal'),shell=el('div','shell');
+ const has=doc.fonts[s.terminal].prompt&&!missing.includes(s.terminal);
+ shell.append(el('span','path',has?'   ~  ':'PS ~'),el('span','ok',has?'✓  12:19 ':'OK 12:19'));
+ box.style.fontFamily=family[s.terminal];box.append(shell,el('div','cmd',has?'╰─ git status':'> git status'),el('div','','0O  1lI  =>  !=  {}  []'));
+ terminal.append(source(s.terminal),box,el('div','hint',has?'Oh My Posh · Sample glyphs covered':'Portable prompt · Text labels'));
+ item.append(top,title,body,terminal);$('#grid').append(item)
+ });
+}
+let family={};
+doc.sets.forEach((s,i)=>$('#pick').append(new Option(s.label,i)));
+Promise.all(names.map(load)).then(values=>{
+ family=Object.fromEntries(names.map((n,i)=>[n,values[i]]));
+ if(missing.length)$('#notice').textContent='Fallback shown for '+missing.join(', ')+'. Check local font access.';
+ $('#meta').textContent=doc.sets.length+' pairings  ·  '+names.length+' families  ·  '+Object.keys(files).length+' web specimens';
+ show();
+});
+$('#word').oninput=()=>document.querySelectorAll('.display').forEach(x=>x.textContent=$('#word').value||doc.name);
+$('#zoom').oninput=()=>{document.body.style.setProperty('--zoom',+$('#zoom').value/100);$('output').value=$('#zoom').value+'%'};
+$('#pick').onchange=show;
+$('#night').onclick=()=>{const dark=document.body.classList.toggle('dark');$('#night').textContent=dark?'Light paper':'Dark paper';$('#night').setAttribute('aria-pressed',String(dark))};
+$('#save').onclick=()=>{
+ const chosen=doc.sets[$('#pick').value];if(!chosen)return;
+ const link=el('a');link.download='selection.json';
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({name:doc.name,selection:chosen},null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+</script></body></html>

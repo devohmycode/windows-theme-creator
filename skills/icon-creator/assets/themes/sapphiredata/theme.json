@@ -1,0 +1,51 @@
+{
+  "name": "sapphiredata",
+  "version": 1,
+  "description": "the built-in style sapphire written as data: sapphire-blue tile, frosted two-tone glass emblem, cyan orbit",
+  "source": {"kind": "image", "origin": "styles_advanced.style_sapphire", "license": "original work"},
+  "color": {"fixed": "#0A4EC4"},
+  "plate": {
+    "margin": 0.025,
+    "ratio": 0.225,
+    "fill": {"angle": 90, "stops": [[0, "#0A4EC4"], [0.45, "#003EB0"], [0.80, "#0A2680"], [1, "#1A2884"]]},
+    "rim": {"width": 2.6667, "from": 32, "stops": [[0, "#4C8EE8", 0.85], [0.12, "#2A60C8", 0.20], [0.85, "#1A2A80", 0.20],
+                                                    [1, "#5A64E0", 0.90]]},
+    "flap": "#A9D6FA",
+    "led": "#8FE8FF"
+  },
+  "emblem": {
+    "paint": "mono",
+    "share": 0.5618,
+    "gradient": {"angle": 0, "stops": [[0, "#2E9CF0"], [0.50, "#58BEF6"], [0.56, "#DCEEFC"], [1, "#F2F7FF"]]},
+    "shadow": {"color": "#061A5C", "opacity": 0.45, "dy": 0.016, "blur": 0.022, "from": 32},
+    "opacity": 0.96
+  },
+  "drop_shadow": {"color": "#000000", "opacity": 0.35, "dy": 0.022, "blur": 0.022},
+  "layers": [
+    {"type": "radial", "from": 32, "cx": 0.5, "cy": 0.5, "r": 0.48,
+     "stops": [[0, "#1E8CFF", 0.60], [0.6, "#0E6AF0", 0.25], [1, "#0A50D0", 0]]},
+    {"type": "radial", "from": 32, "cx": 0.5, "cy": 0.4795, "r": 0.74,
+     "stops": [[0, "#081C66", 0], [0.62, "#081C66", 0], [1, "#06124A", 0.85]]},
+    {"type": "radial", "from": 32, "cx": 0.10, "cy": 0.06, "r": 0.50, "stops": [[0, "#4A9CF2", 0.70], [1, "#2F7CE0", 0]]},
+    {"type": "radial", "from": 32, "cx": 0.70, "cy": 1.04, "r": 0.50, "stops": [[0, "#6A5CF0", 0.40], [1, "#5A4FE0", 0]]},
+    {"type": "ribbon", "from": 48, "cx": 0.5, "cy": 0.60, "rx": 0.53, "ry": 0.21, "width": 0.05, "taper": 0.025,
+     "angle": -15, "back": 0.18, "glow": 0.010,
+     "stops": [[0, "#C8F8FF", 0.85], [0.40, "#6CD4FF", 0.62], [0.80, "#6F8CFF", 0.55], [1, "#8C7CFF", 0.45]],
+     "edge": {"width": 0.007, "stops": [[0, "#F2FEFF", 1], [0.55, "#BDEFFF", 0.95], [1, "#A99CFF", 0.70]]}},
+    {"type": "ghost", "from": 48, "dx": 0.03586, "dy": -0.03586, "color": "#6FB8F4", "opacity": 0.32}
+  ],
+  "sizes": {
+    "16": {"plate": {"margin": 0.0625, "fill": {"angle": 90, "stops": [[0, "#0C4CC0"], [1, "#1A2C94"]]}, "flap": "#7FB8F2"},
+           "emblem": {"gradient": null, "color": "#EAF5FF", "opacity": 1}},
+    "20": {"plate": {"margin": 0.05, "fill": {"angle": 90, "stops": [[0, "#0C4CC0"], [1, "#1A2C94"]]}, "flap": "#7FB8F2"},
+           "emblem": {"gradient": null, "color": "#EAF5FF", "opacity": 1}},
+    "24": {"plate": {"margin": 0.0416667, "fill": {"angle": 90, "stops": [[0, "#0C4CC0"], [1, "#1A2C94"]]}, "flap": "#7FB8F2"},
+           "emblem": {"gradient": null, "color": "#EAF5FF", "opacity": 1}},
+    "32": {"plate": {"margin": 0.03125, "rim": {"width": 8}}},
+    "40": {"plate": {"margin": 0.025, "rim": {"width": 6.4}}},
+    "48": {"plate": {"margin": 0.0208333, "rim": {"width": 5.3333}}},
+    "64": {"plate": {"margin": 0.03125, "rim": {"width": 4}}},
+    "96": {"plate": {"margin": 0.0208333, "rim": {"width": 2.6667}}},
+    "256": {"plate": {"margin": 0.0234375}}
+  }
+}

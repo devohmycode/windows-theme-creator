@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" data-box="64 101 192 213">
+  <!-- Override for 256 px: master.svg at 16 pixels per cell, on whole pixels. -->
+  <g id="shape"><g transform="translate(64 101) scale(16)"><g xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="8" height="1" rx="0.3" />
+    <rect x="0" y="2" width="8" height="1" rx="0.3" />
+    <rect x="0" y="4" width="8" height="1" rx="0.3" />
+    <rect x="0" y="6" width="5" height="1" rx="0.3" />
+  </g>
+  </g></g>
+  <g id="details"><g transform="translate(64 101) scale(16)"><g xmlns="http://www.w3.org/2000/svg" />
+</g></g>
+</svg>

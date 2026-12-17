@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" data-box="24 41 72 77">
+  <!-- Override for 96 px: master.svg at 6 pixels per cell, on whole pixels. -->
+  <g id="shape"><g transform="translate(24 41) scale(6)"><g xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0.6 Q2,0 3.7,0.8 V5.6 Q2,4.8 0,5.4 Z" />
+    <path d="M8,0.6 Q6,0 4.3,0.8 V5.6 Q6,4.8 8,5.4 Z" />
+  </g>
+  </g></g>
+  <g id="details"><g transform="translate(24 41) scale(6)"><g xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="1.8" width="1.8" height="0.6" rx="0.2" />
+    <rect x="1" y="3.1" width="1.8" height="0.6" rx="0.2" />
+    <rect x="5.2" y="1.8" width="1.8" height="0.6" rx="0.2" />
+    <rect x="5.2" y="3.1" width="1.8" height="0.6" rx="0.2" />
+  </g>
+</g></g>
+</svg>

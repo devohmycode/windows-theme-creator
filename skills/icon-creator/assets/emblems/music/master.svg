@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 6">
+  <!-- Music: beamed eighth notes on a 7 x 6 cell grid. -->
+  <g id="shape">
+    <rect x="2" y="0" width="5" height="1.2" rx="0.3"/>
+    <rect x="2" y="0" width="1" height="4.8"/>
+    <rect x="6" y="0" width="1" height="4.8"/>
+    <circle cx="1.5" cy="4.8" r="1.2"/>
+    <circle cx="5.5" cy="4.8" r="1.2"/>
+  </g>
+  <g id="details"/>
+</svg>

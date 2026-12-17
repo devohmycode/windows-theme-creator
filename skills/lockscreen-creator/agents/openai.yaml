@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lock Screen Creator"
+  short_description: "Compose lock screens around clock and notification areas"
+  default_prompt: "Use $lockscreen-creator to prepare two lock screen layouts and preview the overlays without changing Windows."
