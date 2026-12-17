@@ -1,0 +1,52 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Release check (no personal data, English only)
+        run: python tools/check_release.py
+      - name: Python scripts compile
+        run: python -m compileall -q skills
+      - name: PowerShell scripts parse
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem skills -Recurse -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors) { $bad++; $errors | ForEach-Object { Write-Host "$($_.Extent.File):$($_.Extent.StartLineNumber): $($_.Message)" } }
+          }
+          if ($bad) { exit 1 }
+      - name: Skill manifests
+        run: python tools/check_skills.py --no-installed
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check plugins and standalone installations
+        shell: pwsh
+        env:
+          DISABLE_TELEMETRY: "1"
+        run: |
+          $trial = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP ([guid]::NewGuid()))
+          Push-Location $trial.FullName
+          try {
+            npx.cmd --yes skills@1.11.0 add "$env:GITHUB_WORKSPACE" --skill '*' --agent codex claude-code --copy -y
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python "$env:GITHUB_WORKSPACE/tools/check_package.py" --installed .agents/skills --installed .claude/skills
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          } finally {
+            Pop-Location
+          }
+      - name: Install image and font test dependencies
+        run: python -m pip install --upgrade pillow "fonttools>=4.60,<5" brotli "shapely>=2,<3" resvg-py
+      - name: Unit and E2E tests
+        run: python -m unittest discover -s tests -v

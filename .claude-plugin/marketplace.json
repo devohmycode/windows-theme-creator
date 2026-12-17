@@ -1,0 +1,16 @@
+{
+  "name": "devohmycode-themes",
+  "metadata": {
+    "description": "Windows desktop design skills from OhMyCode."
+  },
+  "owner": {
+    "name": "OhMyCode"
+  },
+  "plugins": [
+    {
+      "name": "windows-theme-creator",
+      "source": "./",
+      "description": "Design and preview Windows themes, icons, wallpapers, cursors, lock screens, avatars, terminal prompts and typography."
+    }
+  ]
+}
