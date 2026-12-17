@@ -1,4 +1,4 @@
-# <img src="assets/icon.png" width="48" alt=""> Windows Theme Creator
+# ![Windows Theme Creator](assets/banner.webp)
 
 Design a coordinated Windows desktop, lock screen, account picture and terminal.
 The nine [Agent Skills](https://agentskills.io) in `windows-theme-creator` work together or independently.
