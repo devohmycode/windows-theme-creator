@@ -65,7 +65,7 @@ codex plugin marketplace add devohmycode/windows-theme-creator
 codex plugin add windows-theme-creator@devohmycode-themes
 ```
 
-Use `--ref v0.1.0` on the marketplace command to pin this version. Start a
+Use `--ref v0.2.0` on the marketplace command to pin this version. Start a
 new session and ask Codex to use the Windows Theme Creator plugin. Both
 marketplaces also accept a local checkout path in place of the GitHub source.
 
