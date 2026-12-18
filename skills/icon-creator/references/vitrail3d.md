@@ -3,7 +3,7 @@
 Use `vitrail3d` for the Eclat version of stained glass. Keep `vitrail` available as
 the original SVG style. Every shape uses the same square stained glass panel.
 
-The [Eclat effect](eclat.md) shares its shader and controls with six other panels.
+The [Eclat effect](eclat.md) shares its shader and controls with ten other panels.
 Use `--style vitrail --effect eclat` or `--style vitrail3d` for the same result.
 
 ## Requirements

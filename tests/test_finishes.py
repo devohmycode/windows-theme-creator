@@ -58,6 +58,18 @@ class TestFinishes(unittest.TestCase):
                 self.skipTest(str(err))
             raise
 
+    def test_lacquered_glass_desktop_contrast(self):
+        shader = self.optics()
+        for color, bg in [(90, engine.DARK_BG), (163, engine.LIGHT_BG)]:
+            src = Image.new("RGBA", (48, 48), (color, color, color, 255))
+            src.putpixel((0, 0), (0, 0, 0, 0))
+            result = shader.balance_desktop_frame(src)
+            self.assertLess(engine.contrast_share(src, bg), .5)
+            self.assertGreaterEqual(engine.contrast_share(result, bg), .5)
+            self.assertEqual(result.getchannel("A").tobytes(), src.getchannel("A").tobytes())
+        stable = Image.new("RGBA", (48, 48), (123, 123, 123, 255))
+        self.assertIs(shader.balance_desktop_frame(stable), stable)
+
     def test_explicit_aliases_only(self):
         self.assertEqual(list(finishes.EFFECTS), EFFECTS)
         self.assertTrue(finishes.BASES.issubset(fi.STYLES))

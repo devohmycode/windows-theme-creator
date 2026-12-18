@@ -2,8 +2,8 @@
 
 Eclat is a reusable Blender effect for supported icon layouts. It separates the
 layout of the glass pieces from their material, reflected light and metal joints.
-Each panel has a direct style key. `sapphire` and `regalia` are layout selectors for
-`--effect eclat` only. Use `sapphire3d` or `regalia3d` to render them directly.
+Each panel has a direct style key. Use names in the first column with `--effect eclat`.
+The second column works on its own. Some layouts only exist in 3D.
 
 | Base with `--effect eclat` | Direct style | Composition |
 | --- | --- | --- |
@@ -13,6 +13,41 @@ Each panel has a direct style key. `sapphire` and `regalia` are layout selectors
 | `sapphire` | `sapphire3d` | Blue glass with a cyan orbit and ice sign |
 | `tide` | `tide3d` | Round seascape, sun rays and layered waves |
 | `regalia` | `regalia3d` | Shield with gilded diamond lattice |
+| `lily` | `lily3d` | Mirrored Art Nouveau flowers, gold stems and dark center |
+| `borealis` | `borealis3d` | Flowing ribbons, silver frame and ice sign |
+| `metropolis` | `metropolis3d` | Stepped golden skyline with central spire |
+| `rosette` | `rosette3d` | Circular rose window with pearl inlay |
+| `plume` | `plume3d` | Overlapping enamel feathers with sapphire eyes |
+
+## Lacquered panels
+
+![Glass and lacquer on the Text emblem](../assets/previews/glass-text.png)
+
+The five newer layouts use glass 1.04, reflections 0.73 and joints 0.94. Their
+named presets use a different lacquer strength for each design. Use the complete
+key for a matching export, or add it to the collection's existing `styles` list
+for recurring builds. Keep the uncoated key separate when saving both variants.
+
+| Preset | Lacquer | Compact artwork |
+| --- | ---: | --- |
+| `lily3d-laque` | 0.55 | Wider stems and fewer leaves |
+| `borealis3d-laque` | 0.15 | Six broad ribbons |
+| `metropolis3d-laque` | 0.72 | Stepped panes without narrow bars |
+| `rosette3d-laque` | 0.24 | Eight petals without beads |
+| `plume3d-laque` | 0.29 | Larger eyes without fine gold rings |
+
+```powershell
+python $S/folder_icons.py Music Games --prototype lily3d-laque borealis3d-laque metropolis3d-laque rosette3d-laque plume3d-laque --no-open
+python $S/folder_icons.py Music --style lily3d-laque --png
+```
+
+Project strengths under `effects.finishes` override the named presets. An explicit
+CLI strength takes precedence. Other finish combinations use the standard defaults.
+
+At 48 px the five lacquer presets check contrast on light and dark Explorer
+backgrounds. A midtone adjustment helps frames below 50% coverage at 3:1.
+The adjustment preserves transparency and leaves all other sizes and the
+512 px gallery unchanged. A custom lacquer strength bypasses the adjustment.
 
 ## Use the effect
 
@@ -59,7 +94,7 @@ python $S/folder_icons.py Music --prototype tide3d --effect caustique:0.6 --effe
 
 ## Material controls
 
-All three controls are finite numbers from 0 to 2 with a default of 1.
+All three controls are finite numbers from 0 to 2. The original six layouts default to 1.
 
 | Option | What changes |
 | --- | --- |

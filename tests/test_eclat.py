@@ -142,14 +142,15 @@ class TestEclat(unittest.TestCase):
         fi.save_series(self.root, self.series)
         jobs = [(s, "Text", ENTRY) for s in eclat.STYLES]
         result = glass.prepare(self.root, jobs, {})
-        self.assertEqual(len(result), 6)
+        self.assertEqual(len(result), len(eclat.STYLES))
         self.assertEqual(run.call_count, 2)
         for call, size in zip(run.call_args_list, (512, 144)):
-            self.assertEqual(len(call.args[0]), 6)
+            self.assertEqual(len(call.args[0]), len(eclat.STYLES))
             for job in call.args[0]:
                 self.assertEqual(job["size"], size)
                 self.assertEqual(job["eclat"]["glass"], 1.1)
-                self.assertEqual(job["eclat"]["joints"], .7 if job["base"] == "lowpoly" else 1)
+                expected = .94 if job["base"] + "3d" in eclat.LACQUER else 1
+                self.assertEqual(job["eclat"]["joints"], .7 if job["base"] == "lowpoly" else expected)
                 self.assertEqual({p["kind"] for p in job["pieces"]}, {"glass", "amber"})
                 self.assertNotIn("png", json.dumps(job["pieces"]))
         self.series["effects"]["eclat"]["styles"]["lowpoly3d"]["joints"] = 1.25
@@ -157,6 +158,20 @@ class TestEclat(unittest.TestCase):
         updated = glass.prepare(self.root, jobs, {})
         self.assertEqual([k[0] for k in updated if updated[k] != result[k]], ["lowpoly3d"])
         self.assertNotEqual(run.call_args_list[1].args[0][2]["pieces"], run.call_args.args[0][0]["pieces"])
+
+    def test_new_glass_presets(self):
+        for layout, value in (("lily", .55), ("borealis", .15), ("metropolis", .72),
+                              ("rosette", .24), ("plume", .29)):
+            with self.subTest(layout=layout):
+                key = layout + "3d-laque"
+                self.assertEqual(fi.finishes.resolve(layout, "eclat+laque"), key)
+                self.assertIn(key, fi.PRESETS)
+                self.assertEqual(eclat.settings(layout, {}), dict(glass=1.04, reflections=.73, joints=.94))
+                self.assertEqual(fi.finishes.settings(key, {}), (("laque", value),))
+                config = {key: {"laque": .4}}
+                self.assertEqual(fi.finishes.settings(key, config), (("laque", .4),))
+                with fi.finishes.intensity({"laque": 0}):
+                    self.assertEqual(fi.finishes.settings(key, config), (("laque", 0),))
 
     @patch("emblem_3d.run_jobs", side_effect=fake_cycles)
     def test_raster_is_not_used_and_svg_mapping_follows_the_base(self, run):

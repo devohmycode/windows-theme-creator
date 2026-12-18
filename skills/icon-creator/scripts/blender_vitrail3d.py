@@ -215,7 +215,7 @@ def render(job):
         flatglass('Inlaid amber' if symbol else 'Cathedral glass',loops,.016,.029,bevel,material)
         if not small and joints > 0:
             filament(loops,.036,(.011 if symbol else .0082)*joints,bright)
-        if job['base'] in ('artdeco','regalia') and not symbol and joints > 0:
+        if job['base'] in ('artdeco','regalia','lily','metropolis','rosette','plume') and not symbol and joints > 0:
             filament(loops,.039,.010*joints,bright)
     dst=Path(job['out'])
     dst.parent.mkdir(exist_ok=True,parents=True)

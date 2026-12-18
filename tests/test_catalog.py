@@ -29,9 +29,9 @@ class CatalogTests(unittest.TestCase):
     def test_default_catalog(self):
         keys = [item["name"] for item in json.loads(self.cli("--styles", "--json"))]
         self.assertEqual(keys, sorted(set(keys)))
-        self.assertEqual(len(keys), 47)
+        self.assertEqual(len(keys), 57)
         self.assertTrue({"vesper", "cassette", "mosaic"} <= set(keys))
-        self.assertEqual(sum(bool(fi.finishes.split(key)) for key in keys), 2)
+        self.assertEqual(sum(bool(fi.finishes.split(key)) for key in keys), 7)
         self.assertNotIn("coinaccent", keys)
         self.assertNotIn("sapphire-nacre-prisme", keys)
         self.assertIn("coin3d", keys)
@@ -39,7 +39,8 @@ class CatalogTests(unittest.TestCase):
     def test_effect_catalog_and_retired_styles(self):
         names = {row["name"] for row in json.loads(self.cli("--effects", "--json"))}
         self.assertEqual(names, {"eclat", "caustique", "anodisation", "laque", "patine", "vernis"})
-        self.assertEqual(set(fi.CATALOG), set(fi.STYLES) | {"forge-anodisation-laque", "artdeco3d-laque"})
+        lacquer = {"lily3d-laque", "borealis3d-laque", "metropolis3d-laque", "rosette3d-laque", "plume3d-laque"}
+        self.assertEqual(set(fi.CATALOG), set(fi.STYLES) | lacquer | {"forge-anodisation-laque", "artdeco3d-laque"})
         retired = """brutalist captivacolor captivaduo captivamono captivamononight captivanight
                      dotmatrix fluentfold goldengate lowpoly-nacre-prisme-laque orbit pocket regalia
                      sapphire signal summit3d ticket3d tide3d-caustique watercolor""".split()

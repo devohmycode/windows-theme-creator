@@ -11,13 +11,14 @@
 ## 1. Available styles
 
 List the active styles with `python <skill>/scripts/folder_icons.py --styles --json`.
-The 47 catalog entries include two finish presets, `artdeco3d-laque` and
-`forge-anodisation-laque`. Use `--effects --json` for the separate list of effects.
+The full catalog has 50 renderers and seven finish presets, including the five
+[lacquered panels](eclat.md#lacquered-panels). Collections with an archive show
+their active styles. Use `--effects --json` for the separate list of effects.
 Compare styles with `python <skill>/scripts/folder_icons.py <Name> --compare`.
 The [Atelier styles](atelier.md) add `vesper` (dusk over pine trees), `cassette` (striped audio tape)
 and `mosaic` (glass tesserae with a golden inlay). All three work without Blender.
 Five [optical finishes](finishes.md) work on 24 drawing styles, nine
-[Material Lab](material-lab.md) models and six [Eclat](eclat.md) panels.
+[Material Lab](material-lab.md) models and eleven [Eclat](eclat.md) panels.
 Use `--style mosaic --effect patine:0.6+laque:0.4` to layer two finishes.
 Eclat builds glass, reflections and metal joints. Put it first in a stack.
 Name specific styles to limit Blender work. A general comparison skips this family when Blender is absent.
@@ -45,6 +46,11 @@ that shape and its "front" as the face.
 | [`sapphire3d`](eclat.md) | Blue glass and cyan orbit | One thicker orbit | Check at 16 and 48 px |
 | [`tide3d`](eclat.md) | Round seascape with backlit waves | Three waves | Check at 16 and 48 px |
 | [`regalia3d`](eclat.md) | Shield with gilded lattice | Larger diamonds | Check at 16 and 48 px |
+| [`lily3d`](eclat.md) | Art Nouveau frame with amber symbol | Broad stems | Check dark center |
+| [`borealis3d`](eclat.md) | Colored ribbons with ice symbol | Fewer bands | Check silver edge |
+| [`metropolis3d`](eclat.md) | Stepped Art Deco towers | Simplified skyline | Check fine gaps |
+| [`rosette3d`](eclat.md) | Circular glass rose with pearl symbol | Eight petals | Check wide marks |
+| [`plume3d`](eclat.md) | Peacock feather enamel | Larger eyes | Check dense details |
 | `origami` | **Folded paper**: a cream sheet folded once along its diagonal (two faces, a crease), the emblem folded in four facets of the color meeting at its center (lit from the top left), lifted by a soft shadow | Two tones split at the center | Good on dark and beige; the cream tile fades on white |
 | `comic` | **Comic-book panel**: a thick black outline, a flat color, a dot-screen shadow at the bottom right, a pale yellow burst behind the emblem, the emblem in the color outlined in black | Flat tile, black outline | Excellent on both; busy at 48 px |
 | `carbon` | **Woven carbon fiber**, a rim of the color, the emblem in brushed aluminium | Dark tile, rim of the color | Excellent on beige, good on dark (the rim outlines it) |

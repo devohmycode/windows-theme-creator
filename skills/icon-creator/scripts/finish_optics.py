@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 import atelier_materials
+import engine
 
 
 def unit(x):
@@ -180,6 +181,33 @@ class Surface:
         if n >= 32:
             gold += (.34*slope(mark, .006) + .26*bell(t+.34, .024))*self.s
         return mix(board, unit(gold)*.90 + .10*c, mark)
+
+
+def balance_desktop_frame(image):
+    """Adjust the glass midtones only when the 48 px frame blends into Explorer."""
+    for bg, target, percentile in ((engine.DARK_BG, .14, 47), (engine.LIGHT_BG, .285, 53)):
+        if engine.contrast_share(image, bg) >= .5:
+            continue
+        pixels = np.asarray(image).copy()
+        rgb = pixels[:, :, :3].astype(np.float32)/255
+        linear = np.where(rgb <= .04045, rgb/12.92, ((rgb+.055)/1.055)**2.4)
+        light = linear @ np.array([.2126, .7152, .0722])
+        # Preserve the highlights and the black leadwork by bending the curve
+        # near the median, allowing for partially transparent edges.
+        opaque = light[pixels[:, :, 3] >= 128]
+        if not opaque.size:
+            return image
+        pivot = np.percentile(opaque, percentile)
+        if not 0 < pivot < 1:
+            return image
+        weight = np.minimum(light/pivot, (1-light)/(1-pivot))
+        adjusted = light + weight*(target-pivot)
+        gain = np.clip(adjusted / np.maximum(light, 1e-6), .6, 1.6)
+        c = unit(linear * gain[:, :, None])
+        corrected = np.where(c <= .0031308, 12.92*c, 1.055*c**(1/2.4)-.055)
+        pixels[:, :, :3] = (255*corrected+.5).astype("uint8")
+        return Image.fromarray(pixels)
+    return image
 
 
 def apply(source, effect, intensity, *, materials=None):

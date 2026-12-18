@@ -3,7 +3,7 @@ import colorsys
 import random
 from math import cos, pi, sin
 
-from shapely import Polygon, affinity, box, get_parts
+from shapely import LineString, Polygon, affinity, box, get_parts
 
 from vitrail_cuts import bezier, disk, glyph, smooth
 
@@ -40,6 +40,17 @@ def shield():
                    + bezier((-46, 37), (-36, 41), (-21, 48), (0, 49)))
 
 
+MOUNTS = {"lily": (16, .84), "borealis": (24, .97), "metropolis": (9, .87),
+          "rosette": (None, .84), "plume": (19, .88)}
+
+
+def leaf(tip, bottom, width):
+    x, y = tip
+    a, b = bottom
+    return Polygon(bezier(bottom, (a-width, b+(y-b)*.42), (x-width, y-(y-b)*.22), tip)
+                   + bezier(tip, (x+width, y-(y-b)*.22), (a+width, b+(y-b)*.42), bottom))
+
+
 def mount(style, name, art, compact, gamepad, palette):
     """Fit the complete emblem to the available space, including broad and tall logos."""
     panel, scale, y = rounded(22), .95, 0
@@ -54,6 +65,15 @@ def mount(style, name, art, compact, gamepad, palette):
         panel, scale, y = shield(), .81, 6
     elif style == "tide":
         panel, scale, y = disk(0, 0, 49.5), .72, 10
+    elif style in MOUNTS:
+        radius, scale = MOUNTS[style]
+        panel = rounded(radius) if radius else disk(0, 0, 49.5)
+        if style == "lily":
+            bright, metal = "FFDA8F", "482011"
+        elif style == "borealis":
+            bright, metal, symbol = "B1E4F6", "0A2444", "ICE"
+        elif style == "rosette":
+            symbol = "PEARL"
     else:
         raise ValueError(f"No Eclat panel for {style}")
     if compact:
@@ -84,6 +104,9 @@ class Panel:
         self.gap = (2.05 if compact else (1.08 if style == "lowpoly" else 1.64)) * joints
         self.base = panel.buffer(-2.6)
         border = 2.5 if compact else 1.48
+        if style in MOUNTS:
+            self.gap = (1.84 if compact else 1.24) * joints / .94
+            border = (2.5 if compact else 1.68) / .94
         if name == "Docker":
             border *= .7
         self.rest = self.base.difference(mark.buffer(border * joints))
@@ -176,9 +199,92 @@ class Panel:
                 color = ["8A082B", "AB0B27", "D5202E", "B11241"][(k+j) % 4]
                 self.add(Polygon([(x-dx, y), (x, y+dy), (x+dx, y), (x, y-dy)]), color, True)
 
+    def jewel_colors(self):
+        # Hand-matched ruby, amethyst and jade. Rotate ruby for the other project hues.
+        if self.palette == 2:
+            return "220B49 431290 722AC7 C856E4 8550F4 4225A2".split()
+        if self.palette == 4:
+            return "032F40 005451 00997C 25D9B6 00CDA1 006884".split()
+        return [tint(c, self.palette) for c in "420D34 8A113B D41E3F FF6B32 EE365A AD1B47".split()]
+
+    def plume(self):
+        colors = self.jewel_colors()
+        w = 21 if self.compact else 14.8
+        for row in range(5):
+            y = -58 + row*w*1.52
+            for col in range(-2, 3):
+                x = w * (2*col + row % 2)
+                if abs(x) > 60:
+                    continue
+                self.add(disk(x, y+w*.38, w*.32), "042343")
+                if not self.compact:
+                    self.add(disk(x, y+w*.38, w*.49), "FFA932")
+                self.add(disk(x, y+w*.27, w*.65), colors[4])
+                self.add(disk(x, y, w*.96), colors[1])
+                self.add(disk(x, y, w*1.15), colors[5])
+        self.add(self.base, colors[0])
+
+    def rosette(self):
+        colors = self.jewel_colors()
+        count = 8 if self.compact else 12
+        if not self.compact:
+            self.add(self.base.difference(self.base.buffer(-2.7)), "D48730")
+        petal = leaf((0, 43), (0, 14), 13 if self.compact else 9.5)
+        for k in range(count):
+            if not self.compact:
+                self.add(affinity.rotate(disk(0, 38.5, 2.7), (k+.5)*360/count, origin=(0, 0)), "FFB93C")
+            self.add(affinity.rotate(petal, k*360/count, origin=(0, 0)), colors[2+k%2])
+        self.add(disk(0, 0, 28), colors[1])
+        self.add(self.base, "160E45")
+
+    def borealis(self):
+        colors = {2: "131348 5444C9 9C64FF 36EAFF", 4: "042744 00577E 03A5A9 82FF9B"}
+        shades = colors.get(self.palette, "250F48 B62663 F4428D FF986A").split()
+        bands = [(-48, 1), (-32, 2), (-21, 3), (-14, 1), (3, 0), (16, 1),
+                 (24, 2), (29, 3), (44, 1), (72, 0)]
+        if self.compact:
+            bands = [(-37, 1), (-19, 3), (1, 0), (18, 2), (31, 3), (76, 0)]
+        for h, shade in bands:
+            line = [(x, h+.55*x+10*sin(x*.073+h*.036)) for x in range(-62, 63)]
+            self.wave(line, shades[shade], self.palette not in colors)
+        self.add(self.base, shades[0], self.palette not in colors)
+
+    def metropolis(self):
+        colors = self.jewel_colors()
+        for sign in (-1, 1):
+            def side(g):
+                return affinity.scale(g, sign, 1, origin=(0, 0))
+            for x, y in [(41, 16), (31, 28), (21, 37), (11, 43)]:
+                if not self.compact:
+                    self.add(side(box(x-1.6, -53, x+1.6, y)), "FFAE45")
+                self.add(side(box(x-5, -53, x+5, y-5)), colors[1+(x//10)%2])
+            if not self.compact:
+                self.add(side(Polygon([(0, -36), (50, -10), (50, -15), (0, -41)])), "F5B845")
+        self.add(Polygon([(0, 50), (7, 37), (0, 30), (-7, 37)]), "FFDB66")
+        self.add(box(-6, -56, 6, 36), colors[2])
+        self.add(self.base, colors[0])
+
+    def lily(self):
+        colors = self.jewel_colors()
+        stem = LineString(bezier((32, 21), (32, 5), (54, -8), (22, -44)))
+        for side in (-1, 1):
+            for flip in (-1, 1):
+                def reflect(g):
+                    return affinity.scale(g, side, flip, origin=(0, 0))
+                self.add(reflect(leaf((36, 43), (31, 19), 9)), colors[3])
+                if not self.compact:
+                    self.add(reflect(leaf((45, 30), (32, 13), 5)), "26B799")
+                    self.add(reflect(leaf((22, 44), (29, 21), 5)), "17A687")
+                self.add(reflect(stem.buffer(2.8 if self.compact else 1.75)), "EBB94D")
+                self.add(reflect(leaf((0, 55), (24, 30), 7)), colors[2])
+        self.add(self.base.buffer(-13), colors[0])
+        self.add(self.base, "063C43")
+
     def cut(self):
         methods = {"artdeco": self.artdeco, "lowpoly": self.lowpoly, "sapphire": self.sapphire,
-                   "tide": self.tide, "regalia": self.regalia}
+                   "tide": self.tide, "regalia": self.regalia, "lily": self.lily,
+                   "borealis": self.borealis, "metropolis": self.metropolis,
+                   "rosette": self.rosette, "plume": self.plume}
         methods[self.style]()
         if not self.rest.is_empty:
             self.add(self.rest, "59172E", True)

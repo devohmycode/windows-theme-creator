@@ -1,4 +1,4 @@
-"""Composable Eclat options for the seven supported panel layouts."""
+"""Composable Eclat options for stained-glass panel layouts."""
 from __future__ import annotations
 
 import json
@@ -14,8 +14,14 @@ PROFILES = {
     "sapphire": "sapphire and ice glass with a cyan orbit",
     "tide": "a circular stained glass sunset and layered waves",
     "regalia": "a gilt shield with a diamond lattice",
+    "lily": "Art Nouveau flowers, curving gold stems and amber glass",
+    "borealis": "luminous glass ribbons, a silver rim and an ice sign",
+    "metropolis": "stepped gilded towers and an amber sign",
+    "rosette": "a cathedral rose window with a pearl sign",
+    "plume": "overlapping peacock feathers, enamel eyes and gold wire",
 }
 STYLES = {base + "3d": base for base in PROFILES}
+LACQUER = {"lily3d": .55, "borealis3d": .15, "metropolis3d": .72, "rosette3d": .24, "plume3d": .29}
 DEFAULTS = dict(glass=1., reflections=1., joints=1.)
 _OVERRIDES = ContextVar("eclat_overrides", default=None)
 
@@ -70,6 +76,8 @@ def settings(style, config):
     if not isinstance(styles, dict):
         raise ValueError("effects.eclat.styles must be an object")
     values = DEFAULTS.copy()
+    if style in LACQUER:
+        values.update(glass=1.04, reflections=.73, joints=.94)
     values.update(validate({k: v for k, v in config.items() if k != "styles"}))
     for key, overrides in styles.items():
         target = resolve(key)

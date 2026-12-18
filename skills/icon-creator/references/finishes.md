@@ -51,14 +51,14 @@ no additional drawing. Vernis on PCB runs without Blender.
 
 ## Choose a base
 
-The five finishes support 39 bases.
+The five finishes support 44 bases.
 
 - 21 native drawings include `obsidian`, `flat`, `lowpoly`, `vitrail`, `origami`,
   `comic`, `carbon`, `glitch`, `sketch`, `pcb`, `onyx`, `artdeco`, `longshadow`,
   `linocut`, `ukiyo`, `stamp`, `clapper`, `dunes`, `bokeh`, `tahoe` and `sequoia`.
 - Three [Atelier](atelier.md) drawings use the project logo or emblem.
 - Nine [Material Lab](material-lab.md) models share compact and full Blender renders.
-- Six [Eclat](eclat.md) panels use Blender for the glass. Put Eclat first or
+- Eleven [Eclat](eclat.md) panels use Blender for the glass. Put Eclat first or
   name the direct key, such as `artdeco3d`. Prepare models with `emblem_3d.py`.
   Use `folder_icons.py` to add finishes.
 

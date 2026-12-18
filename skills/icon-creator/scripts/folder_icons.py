@@ -666,7 +666,7 @@ OBJECT_STYLES = BLENDER_STYLES | set(styles_atelier.STYLES)
 
 
 # Style modules own the renderer list. Only named presets enter automatic builds.
-PRESETS = ("artdeco3d-laque", "forge-anodisation-laque")
+PRESETS = ("artdeco3d-laque", "forge-anodisation-laque", *(s + "-laque" for s in eclat.LACQUER))
 CATALOG = tuple(sorted((*STYLES, *PRESETS)))
 
 

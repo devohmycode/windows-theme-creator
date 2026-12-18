@@ -95,9 +95,11 @@ def settings(key, config):
     """Read intensities by name but always execute in the key's order."""
     if not isinstance(config, dict):
         raise ValueError("effects.finishes must be an object")
-    _, suffix = split(key)
+    base, suffix = split(key)
     layers = suffix.split("-")
     values = _values(config.get(key, {}), layers)
+    if suffix == "laque" and base in eclat.LACQUER:
+        values.setdefault("laque", eclat.LACQUER[base])
     values.update(_INTENSITY.get() or {})
     return tuple((fx, values.get(fx, 1.0)) for fx in layers)
 
@@ -247,6 +249,9 @@ class Renders(lab.Renders):
                               for n, image in frames.items()}
                 else:
                     frames = {n: self.shader.apply(image, effect, strength) for n, image in frames.items()}
+        if (48 in frames and self.base[0] in eclat.LACQUER
+                and self.layers == (("laque", eclat.LACQUER[self.base[0]]),)):
+            frames[48] = self.shader.balance_desktop_frame(frames[48])
         return frames
 
 
