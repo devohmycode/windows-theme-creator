@@ -1,0 +1,4 @@
+interface:
+  display_name: "Icon Applier"
+  short_description: "Apply icon series to Desktop and Start Menu shortcuts"
+  default_prompt: "Use $icon-applier to scan my Desktop and Start Menu shortcuts, let me choose which scopes to update, preview the matches, and apply my icon series reversibly."
