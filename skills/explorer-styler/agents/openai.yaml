@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explorer Styler"
+  short_description: "Plan and apply reversible Explorer materials and view settings"
+  default_prompt: "Use $explorer-styler to plan a mica File Explorer backdrop from my theme before applying anything."
