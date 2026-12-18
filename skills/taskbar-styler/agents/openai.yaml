@@ -1,0 +1,4 @@
+interface:
+  display_name: "Taskbar Styler"
+  short_description: "Plan, preview, and apply reversible Windows taskbar styling"
+  default_prompt: "Use $taskbar-styler to propose a taskbar styling path and preview Desktop and Maximized states from my theme before applying anything."
