@@ -14,7 +14,7 @@ from paths import known_folder, resolve_root
 HERE = Path(__file__).resolve().parent
 DESKTOP = "{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}"
 ALIASES = {"jeux": "Games", "musique": "Music", "projets": "Projects",
-           "images": "Pictures", "vidéos": "Videos", "téléchargements": "Downloads",
+           "images": "Pictures", "vid\u00e9os": "Videos", "t\u00e9l\u00e9chargements": "Downloads",
            "googlechrome": "Chrome", "microsoftedge": "Edge", "visualstudiocode": "VSCode"}
 
 
