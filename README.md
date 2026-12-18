@@ -1,30 +1,33 @@
 # ![Windows Theme Creator](assets/banner.webp)
 
 Design a coordinated Windows desktop, lock screen, account picture and terminal.
-The nine [Agent Skills](https://agentskills.io) in `windows-theme-creator` work together or independently.
+The twelve [Agent Skills](https://agentskills.io) in `windows-theme-creator` work together or independently.
 
 | Skill | Start with | What you get |
 | --- | --- | --- |
 | [`theme-designer`](skills/theme-designer/SKILL.md) | An icon collection, a reference image or a written description | A portable `theme.json` with light and dark variants and an offline interactive preview |
 | [`theme-creator`](skills/theme-creator/SKILL.md) | A wallpaper, optional design profile and optional pointers | A Windows `.theme`, offline preview, checksums and a native `.themepack` on Windows |
 | [`icon-creator`](skills/icon-creator/SKILL.md) | A folder, app, file type or drive and an idea for its emblem | A multi-size `.ico`, a preview sheet and an optional high-resolution PNG |
+| [`icon-applier`](skills/icon-applier/SKILL.md) | A built `.ico` series and Desktop or Start Menu shortcuts | Combinable scope selection, an offline match preview, dry-run plan, and reversible apply and restore via `_source/assignments.json` |
 | [`icon-wallpaper`](skills/icon-wallpaper/SKILL.md) | A local folder of ICO or PNG icons and your display dimensions | A wallpaper and desktop preview, or several proposals in an offline comparison gallery |
 | [`cursor-creator`](skills/cursor-creator/SKILL.md) | Icons, a material or theme profile, or a built-in preset | A 17-role scheme with matching geometric motifs, textures, animated pointers and an offline gallery |
 | [`lockscreen-creator`](skills/lockscreen-creator/SKILL.md) | A local scene and the subject to protect | Clean PNGs with separate previews of the clock and notifications |
 | [`avatar-creator`](skills/avatar-creator/SKILL.md) | A portrait, illustration or icon | Account pictures and transparent circles at multiple sizes |
 | [`terminal-creator`](skills/terminal-creator/SKILL.md) | A design profile or accent | Windows Terminal palettes, PowerShell prompts and new Oh My Posh themes with optional activation and restore |
 | [`font-designer`](skills/font-designer/SKILL.md) | Icons, a design profile or a typographic brief | Local and web font search, an offline comparison gallery and reversible Windows Terminal and VS Code font settings |
+| [`explorer-styler`](skills/explorer-styler/SKILL.md) | A design profile or a named Explorer material | A plan for blur, acrylic or mica, then an explicit apply and restore that stays outside `explorer.exe` |
+| [`taskbar-styler`](skills/taskbar-styler/SKILL.md) | A design profile or plain taskbar request | A path choice (Windows settings, TranslucentTB, or two layers), an offline Desktop/Maximized preview, then explicit apply and restore |
 
 ## Install
 
 Choose **one method per agent** to avoid duplicate skills. The plugins and
-the standalone installer use the same nine directories under [skills](skills/).
+the standalone installer use the same twelve directories under [skills](skills/).
 Installation does not apply a theme, change Windows settings or install fonts.
 
 ### Standalone skills with npx
 
 Run these commands from the project where the skills should be available.
-The first lists the skills. The second copies all nine into both agents'
+The first lists the skills. The second copies all twelve into both agents'
 project directories. Remove either agent name to target just one.
 
 ```powershell
@@ -87,6 +90,9 @@ For a project that uses `.agents/skills/`, keep each skill in its own folder.
   icon-creator/
     SKILL.md
     ...
+  icon-applier/
+    SKILL.md
+    ...
   icon-wallpaper/
     SKILL.md
     ...
@@ -103,6 +109,12 @@ For a project that uses `.agents/skills/`, keep each skill in its own folder.
     SKILL.md
     ...
   font-designer/
+    SKILL.md
+    ...
+  explorer-styler/
+    SKILL.md
+    ...
+  taskbar-styler/
     SKILL.md
     ...
 ```
@@ -176,6 +188,15 @@ Comparative shows alternatives together.
 
 > Use font-designer to compare three type pairings for my icons. Include
 > installed families and open web fonts. Check the symbols in my prompt.
+
+> Use explorer-styler to plan a mica File Explorer backdrop from my theme.
+> Leave the windows unchanged until I ask to apply it.
+
+> Use taskbar-styler with my design profile to choose a taskbar path and preview
+> Desktop and Maximized states before changing any settings.
+
+> Use icon-applier with Icons/vitrail3d to preview matches and choose whether to apply
+> the series to Desktop shortcuts, Start Menu shortcuts, or both.
 
 ### Choose a wallpaper mode
 
@@ -289,6 +310,20 @@ Omit the brief's palette and accent to derive them from the image. An optional
 `--wallpaper scene.png` supplies the backdrop for preview only. Multiple brief paths
 produce a shared comparison and numbered folders. The [JSON schema](skills/theme-designer/assets/theme.schema.json)
 is bundled with the skill for standalone installation.
+
+### Preview and apply a desktop icon series
+
+On Windows with Python, Tk, Pillow and PowerShell 7, open the desktop window
+from the repository root. Replace `Icons` with your collection directory.
+
+```powershell
+python skills/icon-creator/scripts/desktop_series.py --root Icons
+```
+
+Compare styles on the current wallpaper in a simulated grid, adjust individual
+matches, review changes and restore original icons. Optional background sync
+matches new personal shortcuts until sign-out. See the
+[desktop guide](skills/icon-creator/references/windows-targets.md#desktop-series).
 
 ### Build a first icon
 
@@ -474,6 +509,72 @@ checks the selected file against its online source again. Removal requires
 the original bundle and a matching registration and font file. Restore any
 dependent settings first.
 
+### Plan an Explorer material
+
+The [Explorer skill](skills/explorer-styler/SKILL.md) reads open folder windows
+and the current personalization settings. `plan` and `status` do not change
+them. Blur, acrylic, mica, border and caption color are compositor attributes
+applied to window handles from this process. Address-bar and WinUI surfaces
+stay under Explorer's own painting.
+
+```text
+python skills/explorer-styler/scripts/explorer_style.py propose
+python skills/explorer-styler/scripts/explorer_style.py status
+python skills/explorer-styler/scripts/explorer_style.py plan --effect mica --theme Study/Harbor/theme.json
+python skills/explorer-styler/scripts/explorer_style.py draft-ini --effect acrylic --theme Study/Harbor/theme.json --output Study/config.ini
+```
+
+`propose` finds ExplorerBlurMica and Windhawk even when their folders are not
+the default ones, then returns install and preset choices. A download is
+limited to the official GitHub release, and its published sha256 is checked
+before install. `propose --preview` writes an offline comparison, with the installed look first and the theme recommendation marked.
+`plan-preset` shows the change, including colors taken from a design profile.
+`apply-preset` writes that plan only after an explicit choice. If the install
+directory is not writable, it stops before changing Windhawk.
+
+Apply and restore are separate explicit commands. They stop when ExplorerBlurMica
+or an enabled Windhawk mod already owns the same pixels, unless `--force` is
+requested. The state file remembers only the values this tool changed.
+`draft-ini` writes a configuration file and does not register a DLL.
+
+### Plan and preview taskbar styling
+
+The [taskbar skill](skills/taskbar-styler/SKILL.md) detects TranslucentTB (Microsoft Store
+or portable) and Windhawk (`windows-11-taskbar-styler`), then offers Windows settings only,
+TranslucentTB only, two layers (Windows settings plus one material host), or an agent
+decision rule. `propose`, `plan`, and `preview` run without Windows and write no settings.
+
+```text
+python skills/taskbar-styler/scripts/taskbar_style.py propose --theme Study/Harbor/theme.json
+python skills/taskbar-styler/scripts/taskbar_style.py plan --path two-layers --preset tinted-acrylic --theme Study/Harbor/theme.json --output Study/Taskbar
+python skills/taskbar-styler/scripts/taskbar_style.py preview --plan Study/Taskbar/plan.json --output Study/Taskbar
+python skills/taskbar-styler/scripts/taskbar_style.py status
+```
+
+Open `Study/Taskbar/index.html` to compare the Desktop and Maximized taskbar states before
+applying with `apply --plan Study/Taskbar/plan.json --yes --state Study/taskbar-style.json`.
+`restore --state Study/taskbar-style.json` puts back every recorded registry value,
+`settings.json`, and Windhawk setting without restarting `explorer.exe`.
+
+### Apply an icon series to app shortcuts
+
+The [icon applier skill](skills/icon-applier/SKILL.md) matches a built `.ico` series
+against Desktop and Start Menu shortcuts (`.lnk` and `.url`), lets the user combine
+scopes before writing, previews matches offline, and records every change in
+`_source/assignments.json` for rollback. Executable (`.exe`) binaries are never modified.
+
+```text
+python skills/icon-applier/scripts/apply_app_icons.py propose --root Icons --preview Study/icon-applier-preview.html
+python skills/icon-applier/scripts/apply_app_icons.py plan --root Icons --style vitrail3d --targets desktop,start-menu
+python skills/icon-applier/scripts/apply_app_icons.py apply --root Icons --style vitrail3d --targets desktop,start-menu --yes
+python skills/icon-applier/scripts/apply_app_icons.py status --root Icons
+python skills/icon-applier/scripts/apply_app_icons.py restore --root Icons --targets desktop --yes
+```
+
+Shared shortcuts under Public Desktop or `ProgramData` require administrator rights:
+`plan` and `apply` leave them untouched when not elevated and print the elevated command
+for the user to run if desired.
+
 ### Package a Windows theme
 
 The [theme builder](skills/theme-creator/SKILL.md) accepts an existing PNG, JPEG
@@ -595,7 +696,7 @@ and [scene design guide](skills/icon-wallpaper/references/generation.md) for the
 
 ## Icon style gallery
 
-The gallery shows the Text emblem in 47 styles and presets. Each label is a `--style` key.
+The catalog contains 50 renderers and seven presets. The first gallery shows the five new glass panels with and without lacquer. Each label is a `--style` key.
 Explore [Atelier](skills/icon-creator/references/atelier.md),
 [Material Lab](skills/icon-creator/references/material-lab.md),
 [Eclat glass panels](skills/icon-creator/references/eclat.md) and
@@ -606,7 +707,9 @@ python skills/icon-creator/scripts/folder_icons.py --styles --json
 python skills/icon-creator/scripts/folder_icons.py --effects --json
 ```
 
-[![Text emblem in 47 icon styles and presets](skills/icon-creator/assets/previews/styles-text.png)](skills/icon-creator/assets/previews/styles-text.png)
+[![Text in ten glass and lacquer variants](skills/icon-creator/assets/previews/glass-text.png)](skills/icon-creator/assets/previews/glass-text.png)
+
+[![Text emblem in the other 47 icon styles and presets](skills/icon-creator/assets/previews/styles-text.png)](skills/icon-creator/assets/previews/styles-text.png)
 
 ## License
 

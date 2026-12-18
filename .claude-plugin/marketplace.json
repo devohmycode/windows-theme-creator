@@ -10,7 +10,7 @@
     {
       "name": "windows-theme-creator",
       "source": "./",
-      "description": "Design and preview Windows themes, icons, wallpapers, cursors, lock screens, avatars, terminal prompts and typography."
+      "description": "Design and preview Windows themes, icons, wallpapers, cursors, lock screens, avatars, terminal prompts, typography, Explorer materials and taskbar styling."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "windows-theme-creator",
   "version": "0.1.0",
-  "description": "Design and preview Windows themes, icons, wallpapers, cursors, lock screens, avatars, terminal prompts and typography.",
+  "description": "Design and preview Windows themes, icons, wallpapers, cursors, lock screens, avatars, terminal prompts, typography, Explorer materials and taskbar styling.",
   "author": {
     "name": "OhMyCode"
   },
@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "Windows Theme Creator",
     "shortDescription": "Design Windows themes",
-    "longDescription": "Build coordinated Windows desktop assets with nine skills. Compare previews, package a theme and choose when to apply supported settings.",
+    "longDescription": "Build coordinated Windows desktop assets with twelve skills. Compare previews, package a theme and choose when to apply supported settings.",
     "developerName": "OhMyCode",
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png",
