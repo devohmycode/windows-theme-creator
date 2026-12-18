@@ -3,7 +3,7 @@ name: icon-creator
 description: >-
   Create, preview, refine and verify Windows .ico icons and coordinated series for folders,
   apps, file types and drives. Use for icon styles, optical effects, emblems, monochrome
-  logos, reference-based themes and applying icons to named Windows targets.
+  logos, reference-based themes, desktop previews, new shortcut sync and applying icons to named Windows targets.
 ---
 
 # Windows icon creator
@@ -32,8 +32,10 @@ and unrelated series settings. Never move an applied ICO.
   before publishing a series. Use the approved project SVG logos and external emblems.
 - [Vesper, Cassette and Mosaic](references/atelier.md) work without Blender.
 - [Material Lab](references/material-lab.md) models nine objects in Blender.
-- [Eclat](references/eclat.md) builds six glass panels in Blender. Sapphire and Regalia
-  remain layout names for their 3D panels. Use `sapphire3d` and `regalia3d` directly.
+- [Eclat](references/eclat.md) builds eleven glass panels in Blender. The five lacquered
+  designs are `lily3d-laque`, `borealis3d-laque`, `metropolis3d-laque`, `rosette3d-laque`
+  and `plume3d-laque`. Omit `-laque` to preview the glass alone.
+  Use `sapphire3d` and `regalia3d` directly for the orbit and shield panels.
   See [Vitrail3D](references/vitrail3d.md) for the SVG cutter and geometry dependencies.
 - [Optical finishes](references/finishes.md) include Caustique, Anodisation, Laque,
   Patine and Vernis in command order. Try `--prototype pcb pcb-vernis --no-open` for
@@ -60,6 +62,13 @@ procedure in [themes](references/themes.md) and show the comparison only after i
 For an inventory, an application target or a change to Windows, read
 [Windows targets](references/windows-targets.md). For desktop.ini and the navigation pane
 read [folder icons](references/windows-folders.md). Keep icon generation separate from application.
+
+## Desktop series
+
+Run `python $S/desktop_series.py` from the collection for the interactive desktop
+preview, style picker, per-item overrides, review, restore and optional background sync.
+Use `--preview desktop.png` for a read-only PNG export. See
+[Windows targets](references/windows-targets.md) for scope. Never enable sync without consent.
 
 ## Safety
 

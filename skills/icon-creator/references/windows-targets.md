@@ -1,11 +1,28 @@
 # Applying icons to programs, file types, drives and system objects
 
-`scripts/apply_icons.ps1` applies a series icon to any of five kinds of target, records each change
+## Desktop series
+
+Run `python scripts/desktop_series.py --root <collection>` from this skill with Pillow,
+Tk and PowerShell 7 installed. Select a built style, check the simulated grid over
+the primary wallpaper and use the dropdowns to change or skip individual matches.
+Review runs a dry batch before confirmation. Restore targets only desktop series
+assignments and uses the original values known to the engine. Existing assignments
+may already have an earlier original. Public items, reparse points, Internet links
+and regular files are read-only. Virtual shell objects are omitted.
+
+Optional sync runs with pythonw until stopped or signed out. The style is fixed
+at activation. Two scans four seconds apart must see a stable new personal shortcut.
+Only unique matches without previous assignments qualify. Inspect
+`_source/desktop_sync.log` for results. Reopen the window to stop sync.
+
+## Individual targets and batches
+
+`scripts/apply_icons.ps1` applies a series icon to any of six kinds of target, records each change
 with the value it replaced, and undoes it. Folders go through `apply_folder_icon.ps1`
 (see `windows-folders.md`); everything else is written per user, in HKCU or in shortcuts.
 
 ```powershell
-$S = '.claude/skills/icon-creator/scripts'
+$S = 'skills/icon-creator/scripts'  # from the Windows Theme Creator checkout
 pwsh -NoProfile -File $S/apply_icons.ps1 icons                                  # the series, with shapes
 pwsh -NoProfile -File $S/apply_icons.ps1 targets -Kind program                  # candidates + suggested icon
 pwsh -NoProfile -File $S/apply_icons.ps1 apply -Kind filetype -Target .pdf -Icon FilePdf -WhatIf

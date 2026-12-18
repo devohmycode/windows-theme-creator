@@ -786,13 +786,17 @@ function Get-Overall($results, [string]$ok) {
 
 # ---------------------------------------------------------------- actions
 
-function Invoke-Apply([string]$kind, [string]$t, [string]$iconPath, [bool]$copy, [bool]$force = $false, [bool]$desktop = $false) {
+function Invoke-Apply([string]$kind, [string]$t, [string]$iconPath, [bool]$copy, [bool]$force = $false, [bool]$desktop = $false, [bool]$desktopSeries = $false) {
     Assert-Root
     if ($desktop -and $kind -ne 'storeapp') { throw '-Desktop is for -Kind storeapp only.' }
     $plan = Get-Plan $kind $t $iconPath $copy $desktop
     if ($plan.block) { $e = [InvalidOperationException]::new($plan.block); $e.Data['code'] = 'exists'; throw $e }
     if ($plan.refuse -and -not $force) { $e = [InvalidOperationException]::new($plan.refuse); $e.Data['code'] = 'refused'; throw $e }
     $old = Find-Assignment $kind $plan.target
+    if ($desktopSeries -and ($kind -notin 'program','folder' -or $plan.changes.Count -ne 1 -or
+        $plan.changes[0].path -ne $t -or @($old.changes | Where-Object { $_ -and $_.path -ne $t }).Count)) {
+        throw 'Desktop batches require an exact folder or shortcut path.'
+    }
     $oldByLoc = @{}
     if ($old) { foreach ($c in $old.changes) { $oldByLoc[(Get-LocId $c)] = $c } }
     $newLocs = @($plan.changes | ForEach-Object { Get-LocId $_ })
@@ -825,8 +829,10 @@ function Invoke-Apply([string]$kind, [string]$t, [string]$iconPath, [bool]$copy,
         catch { $results.Add(@{ location = $loc; status = 'failed'; error = $_.Exception.Message }); if ($oc) { $kept.Add($oc) } }
     }
     if (-not $WhatIf) {
-        Set-Assignment @{ kind = $kind; target = $plan.target; icon = [IO.Path]::GetFileNameWithoutExtension($iconPath); iconPath = $iconPath
+        $assignment = @{ kind = $kind; target = $plan.target; icon = [IO.Path]::GetFileNameWithoutExtension($iconPath); iconPath = $iconPath
             copy = $copy; force = $force; desktop = $desktop; appliedAt = (Get-Date).ToString('s'); changes = @($kept) }
+        if ($desktopSeries -or ($old.desktopSeries -and $Action -eq 'reapply')) { $assignment.desktopSeries = $true }
+        if (!$desktopSeries -or $results.status -contains 'applied') { Set-Assignment $assignment }
         Remove-CreatedKeys; Save-State; Update-Shell $plan.changes
     }
     return @{ action = 'apply'; kind = $kind; target = $plan.target; icon = [IO.Path]::GetFileNameWithoutExtension($iconPath)
@@ -1201,7 +1207,7 @@ function Invoke-Main {
             if ($Batch -or $BatchItems) {
                 # one item failing does not stop the others: its result says why
                 return , @(foreach ($it in (Read-Batch)) {
-                        try { Invoke-Apply $it.kind $it.target (Resolve-Icon $it.icon) ([bool]$it.copy) ([bool]$it.force -or $Force) ([bool]$it.desktop -or $Desktop) }
+                        try { Invoke-Apply $it.kind $it.target (Resolve-Icon $it.icon) ([bool]$it.copy) ([bool]$it.force -or $Force) ([bool]$it.desktop -or $Desktop) ([bool]$it.desktopSeries) }
                         catch { Get-Failure 'apply' $it $_ }
                     })
             }
@@ -1218,6 +1224,7 @@ function Invoke-Main {
                 return , @(foreach ($it in (Read-Batch)) {
                         try {
                             $a = Find-Assignment $it.kind (Get-TargetId $it.kind $it.target)
+                            if ($it.desktopSeries -and !$a.desktopSeries) { throw 'No desktop series assignment for this target.' }
                             if ($a) { Invoke-Remove $a } else { Get-Failure 'remove' $it ([Management.Automation.ErrorRecord]::new([InvalidOperationException]::new('no icon applied by this script to this target'), 'NotApplied', 'ObjectNotFound', $null)) }
                         } catch { Get-Failure 'remove' $it $_ }
                     })
